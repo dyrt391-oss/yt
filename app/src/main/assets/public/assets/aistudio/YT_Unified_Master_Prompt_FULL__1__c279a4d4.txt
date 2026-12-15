@@ -1,0 +1,1086 @@
+YT AND YIBE — UNIFIED ANDROID APPLICATION MASTER PROMPT
+ሙሉ የፕሮጀክት መመሪያ — ምንም ይዘት ሳይቀነስ
+
+ROLE
+Act as a senior Android application architect and developer. Build a complete, standalone Android Studio application from scratch. The app name is YT and the exact package name is com.yt.App. Do not patch an unavailable project. Implement the complete requirements in this prompt and in the complete source appendix below.
+
+A. CANONICAL ROOT TREE — USE THIS AS THE SINGLE APP NAVIGATION STRUCTURE
+
+YT/
+├── Servey/
+│   └── የከተማ መሬት አስተዳደር አገልግሎት/
+│       ├── የይዞታ ማረጋገጫ አሰጣጥ/
+│       │   └── የነባር የከተማ ቦታ ይዞታ ማረጋገጫ/
+│       ├── የቤት ካርታ አሰጣጥ/
+│       ├── ነባር ይዞታ ወደ ሊዝ የመዞር አግባብ/
+│       ├── የከተማ ቦታ የይዞታ ሳይት አሰጣጥ/
+│       ├── የቤት ዝርዝር ግምት አሰራር/  [INTENTIONALLY EMPTY]
+│       ├── ቀጠና የሊዝ አመት/
+│       └── የቀጠና ምደባ/
+│           ├── 1. መኖሪያ / RESIDENTIAL
+│           ├── 2. አገልግሎት / SERVICES
+│           ├── 3. ንግድ / COMMERCE
+│           ├── 4. አስተዳደር / ADMINISTRATION
+│           ├── 5. ማምረቻና ማከማቻ / MANUFACTURING & STORAGE
+│           ├── 6. ትራንስፖርት / TRANSPORTATION
+│           ├── 7. መዝናኛ / RECREATION
+│           ├── 8. ደን / FOREST
+│           ├── 9. የከተማ ግብርና / URBAN AGRICULTURE
+│           └── 10. ልዩ ተግባር / SPECIAL FUNCTION
+└── Yibe/
+    ├── Bank Acc/
+    ├── Email/
+    │   └── Social Media Accounts/
+    ├── GYM/
+    │   ├── Weekly Workout Plan (Monday–Sunday)
+    │   ├── Muscle Groups and Exercises
+    │   ├── Round-based Workout Engine
+    │   ├── READY / Exercise Countdown Timer
+    │   ├── Workout History and Progress
+    │   ├── Alarms and Notifications
+    │   ├── Exercise Image / Video Media
+    │   ├── JSON Workout Plan Import (Merge / Replace)
+    │   └── Settings
+    ├── የሚገዙ እቃ/
+    │   ├── ፈርኒቸር/
+    │   └── የቤት እቃ/
+    ├── የሚገዙ ልብሶች/
+    ├── cosmotics/
+    ├── food/
+    ├── asbeza/
+    └── የቀን ዉሎ/
+        ├── Monday
+        ├── Tuesday
+        ├── Wednesday
+        ├── Thursday
+        ├── Friday
+        ├── Saturday
+        └── Sunday
+
+B. ROOT AND NAVIGATION RULES
+1. Use YT/ as the app's top-level root. Its two primary sections are Servey/ and Yibe/.
+2. Servey/ contains the complete city land-administration and survey workflows. Keep its data and screens separate from Yibe personal data.
+3. Yibe/ contains Bank Acc, Email, GYM, purchasing items, clothing, cosmetics, food, asbeza/grocery, and the weekly daily-program schedule.
+4. Do not create duplicate top-level menu entries for shopping, clothing, cosmetics, food, grocery, or daily schedule. They belong only inside Yibe/.
+5. Keep every source section, subsection, label, example, item, field, code, workflow step, time range, and table row. Do not shorten, summarize, silently omit, or replace source content.
+6. Preserve intentionally blank sections as blank. In particular, do not add any text, formula, valuation workflow, item list, or estimated value to “የቤት ዝርዝር ግምት አሰራር”.
+7. Do not invent personal account values, passwords, legal rules, lease values, zoning codes, map scales, prices, or missing information. Keep uncertain source entries and (?) marks exactly as supplied. Leave unspecified table cells blank.
+8. If two source instructions appear inconsistent, retain all non-conflicting requirements, apply an explicit later correction only when it is clearly stated, and report unresolved conflicts instead of silently choosing.
+9. Use readable Amharic and English labels. Preserve the original spelling of source names where specified, including “Servey”, “cosmotics”, and “asbeza”.
+10. Treat the complete source appendix below as authoritative. The canonical tree above organizes navigation; it does not authorize deleting or rewriting the detailed source requirements.
+
+C. IMPLEMENTATION AND DELIVERY
+- Build a new standalone Android Studio project; exact app name: YT; exact package: com.yt.App.
+- Implement every module, screen, list, field, workflow, navigation route, add/edit/delete/save/cancel action, import/export feature, and media feature described in the source appendix.
+- Use persistent local storage (Room or equivalent), appropriate entities/DAOs/repositories, migrations/version handling, and preferences. Data must remain after app restart.
+- Keep separate data domains for Servey, Bank Acc, Email, Social Media, GYM, shopping, clothing, cosmetics, food, grocery, and daily schedule.
+- Protect sensitive data using Android Keystore-backed encryption and strong cryptography. Mask PINs/passwords by default; provide deliberate show/hide; use secure app lock/authentication, secure recent-app screen, auto-lock, no sensitive logs, and no unauthorized network/cloud transmission. Confirm destructive actions. Do not put real credentials into sample data.
+- Implement Android media selection and preview with system picker/SAF and persist access where required.
+- Make all controls functional; no fake buttons, dead-end screens, in-memory-only storage, or invented placeholder records.
+- Support small Android screens, readable Amharic text, scrolling, validation, empty/error states, and confirmation messages.
+- Preserve the specified UI behavior/style. Do not redesign away from the source's intended structure.
+- Include Gradle files, AndroidManifest, Kotlin/source files, resources, database, navigation, and tests as appropriate.
+- Build and test the project. Do not claim success unless actually verified. Report exact build/test results and any remaining limitation.
+- Package the complete Android Studio project into a ZIP and provide a concise implementation/build report when the environment supports file output.
+- Do not stop at a plan: implement, build, test, and package as far as the environment allows.
+
+D. FINAL ACCEPTANCE CHECKLIST
+[ ] New standalone Android Studio project created.
+[ ] Package name is exactly com.yt.App and app name is YT.
+[ ] Root navigation is YT/ with Servey/ and Yibe/ as the only primary sections.
+[ ] Every source section and subsection is implemented and reachable.
+[ ] All Amharic/English labels, examples, categories, codes, tables, blank cells, and editable lists are preserved.
+[ ] Servey and Yibe data are separated.
+[ ] All buttons, forms, data operations, navigation, media import, and workflows function.
+[ ] Data persists after app restart.
+[ ] Sensitive data is encrypted and protected.
+[ ] Seven-day schedules and all time-slot completion states work independently.
+[ ] GYM timer, rounds, media, alarms, JSON import, and history pass their specified tests.
+[ ] Intentionally blank sections remain blank.
+[ ] Build/test result is honestly reported.
+[ ] Complete Android Studio project ZIP is delivered.
+
+============================================================
+E. COMPLETE ORIGINAL SOURCE APPENDIX — PRESERVE ALL CONTENT
+============================================================
+
+The complete uploaded Ytmanagement.txt source is reproduced below without shortening. Treat it as the detailed requirements record in addition to the canonical root/navigation rules above.
+
+
+YT Management/
+├── Servey/
+│   └── የከተማ መሬት አስተዳደር አገልግሎትአሰጣጥ /
+💠የይዞታ ማረጋገጫ አሰጣጥ
+. የነባር የከተማ ቦታ ይዞታ ማረጋገጫ/
+
+#### 1.1 ከማመልከቻው በኋላ የሚከተለው ሙሉ የሥራ ፍሰት
+
+**የሥራ ሁኔታ ምሳሌ፦** አቤበ ከበላይሁን 200 ካሬ ሜትር የሆነ ነባር የከተማ ቦታ ገዝቷል። የስም ዝውውሩን አጠናቋል፣ አስፈላጊውን ክፍያ ከፍሏል፣ አሁን በራሱ ስም የይዞታ ማረጋገጫ እንዲሰራለት አመልክቷል።
+
+**የሥራ ፍሰት፦**
+
+1. ማመልከቻውን መቀበልና መመዝገብ
+   - የአመልካቹን ማመልከቻ መቀበል።
+   - የማመልከቻ ቁጥርና ቀን መመዝገብ።
+   - የተጠየቀው አገልግሎት የይዞታ ማረጋገጫ መሆኑን ማረጋገጥ።
+2. የአመልካቹን ማንነት ማረጋገጥ
+   - የመታወቂያ ሰነድ መመርመር።
+   - በማመልከቻው ላይ የተጻፈው ስም ከመታወቂያው ጋር መጣጣሙን ማረጋገጥ።
+   - በሲስተሙ ውስጥ የተመዘገበው ስም ከሰነዱ ጋር መመሳሰሉን መፈተሽ።
+3. የቀድሞ የይዞታ ማስረጃዎችን መመርመር
+   - የቀድሞ የይዞታ ማረጋገጫ።
+   - የቀድሞ ባለይዞታው ስም።
+   - የሽያጭ ውል / የስም ዝውውር ሰነድ።
+   - የሊዝ ውል ካለ።
+   - የክፍያ ደረሰኞች።
+   - የቀድሞ ካርታ።
+   - የይዞታ ቁጥር / Parcel ID / UPI።
+4. የይዞታውን መዝገብ በቢሮው ሲስተም ማረጋገጥ
+   - የይዞታውን ቁጥር በሲስተሙ መፈለግ።
+   - የቀድሞ ባለይዞታው ማን እንደነበር ማረጋገጥ።
+   - የስም ዝውውሩ በሲስተሙ መጠናቀቁን ማረጋገጥ።
+   - የአቤበ ስም በመዝገቡ ላይ መመዝገቡን መፈተሽ።
+   - የይዞታው ሁኔታ ነባር ወይም ሊዝ መሆኑን ማረጋገጥ።
+5. የይዞታውን ሕጋዊ ሁኔታ ማረጋገጥ
+   - የይዞታው ሕጋዊ ማስረጃ መኖሩን መፈተሽ።
+   - የይዞታው የሊዝ ውል ወይም የነባር ይዞታ ማስረጃ መመርመር።
+   - የይዞታው ላይ የተመዘገበ እገዳ፣ ክርክር፣ የሕግ ገደብ ወይም ሌላ ጉዳይ ካለ ማረጋገጥ።
+   - የሚያስፈልግ ከሆነ ጉዳዩን ለሚመለከተው ክፍል ማስተላለፍ።
+6. የካዳስተር መረጃዎችን ማረጋገጥ
+   - የይዞታው ስፋት።
+   - የይዞታው ድንበር።
+   - የኮርዲኔት መረጃ።
+   - የይዞታ ቁጥር።
+   - የይዞታው አድራሻ።
+   - የመሬት አጠቃቀም።
+   - የይዞታው ስፋት በመዝገቡና በማስረጃው መካከል መመሳሰሉን ማረጋገጥ።
+7. የስም ዝውውሩን ማረጋገጥ
+   - ሻጩ በቀድሞ መዝገብ ላይ ባለይዞታ መሆኑን ማረጋገጥ።
+   - ገዢውና ሻጩ የስም ዝውውር ሰነዶችን በትክክል መፈጸማቸውን መፈተሽ።
+   - የስም ዝውውሩ ክፍያ መፈጸሙን ማረጋገጥ።
+   - የስም ዝውውሩ በቢሮው ሲስተም መዘመኑን ማረጋገጥ።
+8. የይዞታውን ሁኔታ በሲስተሙ ማዘመን
+   - የስም ዝውውሩ በተፈቀደው ሥርዓት መሠረት መመዝገቡን ማረጋገጥ።
+   - የባለይዞታውን ስም ወደ አቤበ ማዘመን።
+   - የይዞታውን ቁጥር በሕጋዊ ሥርዓት መሠረት መጠበቅ።
+   - የይዞታውን የቀድሞ ታሪክ አለማጥፋት።
+9. የይዞታ ማረጋገጫውን ማዘጋጀት
+   - በቢሮው የተፈቀደውን ቅጽ መጠቀም።
+   - የባለይዞታውን ስም ማስገባት።
+   - የይዞታ ቁጥር ማስገባት።
+   - የይዞታውን ስፋት ማስገባት።
+   - የይዞታውን አድራሻ ማስገባት።
+   - የይዞታውን ሕጋዊ ሁኔታ በመዝገቡ መሠረት ማስገባት።
+   - የማረጋገጫውን ቁጥርና ቀን ማስገባት።
+10. የማረጋገጫውን ጥራት መቆጣጠር
+   - ስም፣ የይዞታ ቁጥር፣ ስፋትና አድራሻ ትክክል መሆናቸውን ማረጋገጥ።
+   - ከዲጂታል መዝገቡ ጋር ማወዳደር።
+   - የሚያስፈልግ ማረጋገጫና ፊርማ መኖሩን ማረጋገጥ።
+11. ማረጋገጫውን ለማጽደቅ ማቅረብ
+   - በተቋሙ የተፈቀደው የማጽደቅ ሥርዓት መሠረት ለሚመለከተው ኃላፊ ማቅረብ።
+   - የሚያስፈልገውን ፊርማና ማህተም ማስፈጸም።
+12. ማረጋገጫውን ለአመልካቹ መስጠት
+   - የማረጋገጫውን ቁጥር መመዝገብ።
+   - ሰነዱን ለአቤበ መስጠት።
+   - የተቀበለበትን ፊርማ ወይም ደረሰኝ ማስቀመጥ።
+   - የሥራ ፋይሉን በቢሮው መዝገብ ውስጥ ማስቀመጥ።
+
+***
+
+## 💠 የቤት ካርታ አሰጣጥ /
+
+### 1. ከማመልከቻ እስከ ካርታ ማተሚያ ሱቅ ድረስ የሥራ ፍሰት
+
+**የሥራ ሁኔታ ምሳሌ፦** አቤበ 200 m² የሆነ ነባር የከተማ ይዞታ ከበላይሁን ገዝቷል። የስም ዝውውሩን አጠናቋል፣ የይዞታው ማረጋገጫ በራሱ ስም ተዘጋጅቷል። አሁን በራሱ ስም የይዞታ ሳይት ፕላን / የቤት ካርታ እንዲሰራለት አመልክቷል።
+
+**የሥራ ፍሰት፦**
+
+1. ማመልከቻውን መቀበልና መመዝገብ
+   - የአመልካቹን ማመልከቻ መቀበል።
+   - የማመልከቻ ቁጥርና ቀን መመዝገብ።
+   - የተጠየቀው አገልግሎት የይዞታ ካርታ / ሳይት ፕላን መሆኑን ማረጋገጥ።
+2. የሰነዶችን ሙሉነት መመርመር
+   - የአመልካቹ መታወቂያ።
+   - በአመልካቹ ስም የተዘጋጀ የይዞታ ማረጋገጫ።
+   - የስም ዝውውር ሰነድ።
+   - የሊዝ ውል ካለ።
+   - የቀድሞ የይዞታ ካርታ።
+   - የክፍያ ደረሰኝ።
+   - የይዞታ ቁጥር / Parcel ID / UPI።
+3. የይዞታ ማረጋገጫውን መመርመር
+   - የባለይዞታው ስም አቤበ መሆኑን ማረጋገጥ።
+   - የይዞታ ቁጥሩን ማረጋገጥ።
+   - የይዞታውን ስፋት 200 m² መሆኑን ማረጋገጥ።
+   - የይዞታውን አድራሻና የመሬት አጠቃቀም ማረጋገጥ።
+   - የይዞታውን ነባር/ሊዝ ሁኔታ ማረጋገጥ።
+4. የካዳስተር መዝገቡን ማረጋገጥ
+   - የይዞታውን ዲጂታል መዝገብ በGIS/CAD ወይም በቢሮው ሲስተም መፈለግ።
+   - የይዞታውን ድንበር ማረጋገጥ።
+   - የኮርዲኔት መረጃዎችን ማረጋገጥ።
+   - የይዞታውን ስፋት ከመዝገቡ ጋር ማወዳደር።
+   - የይዞታውን ቁጥርና የአጎራባች ይዞታዎችን መፈተሽ።
+5. የይዞታውን የስም ዝውውር ማረጋገጥ
+   - የስም ዝውውሩ በሲስተሙ መጠናቀቁን ማረጋገጥ።
+   - አቤበ በመዝገቡ ላይ ባለይዞታ መሆኑን ማረጋገጥ።
+   - የይዞታው ሁኔታ በትክክል መመዝገቡን ማረጋገጥ።
+6. የሳይት ፕላኑን ማዘጋጀት
+   - በGIS/CAD ወይም በቢሮው የካዳስተር ሲስተም ውስጥ የይዞታውን ካርታ ማዘጋጀት።
+   - የይዞታውን ድንበር ማሳየት።
+   - የይዞታውን ቁጥር ማስገባት።
+   - የባለይዞታውን ስም ማስገባት።
+   - የይዞታውን ስፋት ማስገባት።
+   - የይዞታውን አድራሻ ማስገባት።
+   - የመንገድና የአጎራባች ይዞታዎችን ማሳየት፣ በቢሮው ቅጽ መሠረት።
+   - የአቅጣጫ ምልክት (North Arrow) ማስገባት።
+   - የካርታ ሚዛን (Scale) ማስገባት።
+   - የመለኪያ መስመር (Scale Bar) ማስገባት።
+7. የካርታውን ጥራት መቆጣጠር (Quality Control)
+   - የባለይዞታው ስም ትክክል መሆኑን ማረጋገጥ።
+   - የይዞታ ቁጥር ትክክል መሆኑን ማረጋገጥ።
+   - የይዞታው ስፋት ትክክል መሆኑን ማረጋገጥ።
+   - የይዞታው ድንበርና ኮርዲኔት ከመዝገቡ ጋር መጣጣሙን ማረጋገጥ።
+   - የካርታው ሚዛን ትክክል መሆኑን ማረጋገጥ።
+   - የካርታው አቀማመጥና ጽሑፎች በትክክል መቀመጣቸውን ማረጋገጥ።
+   - የሚያስፈልጉ የፊርማና የማረጋገጫ ክፍሎች መኖራቸውን ማረጋገጥ።
+8. ካርታውን ለማጽደቅ ማቅረብ
+   - የተዘጋጀውን ካርታ ለሚመለከተው የቅየሳ/ካዳስተር ኃላፊ ማቅረብ።
+   - በተቋሙ የተፈቀደውን ማጽደቅ ሥርዓት መከተል።
+   - ካርታው ከተፈቀደ በኋላ ወደ ማተሚያ ደረጃ ማስተላለፍ።
+9. የመጨረሻ የማተሚያ ፋይል ማዘጋጀት
+   - የተፈቀደውን ካርታ ወደ PDF ወይም በቢሮው የተፈቀደው የማተሚያ ፎርማት መቀየር።
+   - የካርታውን ሚዛን እንዳይቀየር ማረጋገጥ።
+   - የማተሚያ ወረቀት መጠን በቢሮው መስፈርት መሠረት ማዘጋጀት።
+   - የመጨረሻውን ፋይል በትክክለኛ ስም ማስቀመጥ።
+10. ለማተሚያ ሱቅ መላክ
+   - የተፈቀደውን የመጨረሻ ፋይል ብቻ ለማተሚያ ሱቅ መስጠት።
+   - የወረቀት መጠንና የማተሚያ ሚዛን መግለጽ።
+   - የካርታው ሚዛን እንዳይቀየር መመሪያ መስጠት።
+   - “Fit to Page” ወይም በራስ-ሰር የሚቀይር አማራጭ ሚዛኑን እንዳይቀይር ማረጋገጥ።
+   - የአመልካቹን የግል መረጃ መጠበቅ።
+11. ከማተሚያ ሱቅ የተመለሰውን ካርታ መፈተሽ
+   - የታተመውን ካርታ ከተፈቀደው PDF ጋር ማወዳደር።
+   - የባለይዞታውን ስም መፈተሽ።
+   - የይዞታ ቁጥርና ስፋት መፈተሽ።
+   - የይዞታውን ድንበር መፈተሽ።
+   - የካርታውን ሚዛን መፈተሽ።
+   - የጽሑፎችና የምልክቶች ጥራት መፈተሽ።
+   - ስህተት ካለ ለማስተካከያ መመለስ።
+12. ካርታውን ለአመልካቹ መስጠት
+   - የካርታውን ቁጥር መመዝገብ።
+   - ካርታውን ለአቤበ መስጠት።
+   - የተቀበለበትን ፊርማ ወይም ደረሰኝ ማስቀመጥ።
+   - የሥራ ፋይሉን በቢሮው መዝገብ ውስጥ ማስቀመጥ።
+
+**ማስታወሻ፦** የይዞታ ማረጋገጫ፣ የይዞታ ሳይት ፕላን / ካዳስተር ካርታ እና የሕንጻ ዲዛይን ፕላን የተለያዩ ሰነዶች ናቸው። የይዞታ ሳይት ፕላን የመሬቱን ቦታ፣ ድንበርና አቀማመጥ ያሳያል፤ የሕንጻ ፕላን ግን የሕንጻውን ዲዛይንና የግንባታ አቀማመጥ ይመለከታል።
+
+***
+
+## 1. በካርታው ላይ የሚጨመሩ ጽሑፎች
+
+በይዞታ ሳይት ፕላን / ካርታ ላይ በቢሮው የተፈቀደው የካርታ ቅጽ መሠረት የሚከተሉት ጽሑፎችና መረጃዎች ሊጨመሩ ይችላሉ።
+
+1. የተቋሙ ስም
+   - የከተማ/ወረዳ መሬት አስተዳደር ቢሮ።
+2. የካርታው ርዕስ
+   - የይዞታ ካርታ።
+   - Cadastral Parcel Map።
+   - Site Plan።
+3. የባለይዞታው ስም
+   - አቤበ።
+4. የይዞታ ቁጥር
+   - Parcel ID / UPI።
+5. የይዞታው ስፋት
+   - 200 m²፣ በመዝገቡ የተረጋገጠው ስፋት።
+6. የይዞታው አድራሻ
+   - ክልል፣ ዞን፣ ከተማ፣ ቀበሌ/ክፍለ ከተማ።
+7. የመሬት አጠቃቀም
+   - በመዝገቡ የተመዘገበው አጠቃቀም።
+8. የይዞታው ሁኔታ
+   - ነባር ወይም ሊዝ፣ በተፈቀደው መዝገብ መሠረት።
+9. የካርታ ቁጥር
+   - Map Number።
+10. የተዘጋጀበት ቀን
+    - የካርታው የተዘጋጀበት ቀን።
+11. የካርታ ሚዛን
+    - Scale፣ በቢሮው መስፈርት መሠረት።
+12. የአቅጣጫ ምልክት
+    - North Arrow።
+13. የመለኪያ መስመር
+    - Scale Bar።
+14. የምልክቶች ማብራሪያ
+    - Legend፣ ካርታው ካስፈለገ።
+15. የማረጋገጫ ክፍል
+    - ያዘጋጀው።
+    - የመረመረው።
+    - ያጸደቀው።
+    - ፊርማና ማህተም፣ በቢሮው ቅጽ መሠረት።
+
+**የማተሚያ ቤቱ የሚከተለውን መመሪያ መከተል አለበት፦** የባለይዞታውን ስም፣ የይዞታ ቁጥር፣ ስፋት፣ ድንበር፣ ኮርዲኔት፣ የመሬት ሁኔታ ወይም ሚዛን በራሱ መገመት ወይም መቀየር የለበትም። እነዚህ ከተፈቀደው የቢሮ ፋይል መወሰድ አለባቸው።
+
+***
+
+## 💠 ነባር ይዞታ ወደ ሊዝ የመዞር አግባብ /
+
+### 1. ዋናው ምክንያት፦ መሬት የግል ንብረት ሳይሆን የአጠቃቀም መብት ነው
+
+በኢትዮጵያ የከተማ መሬት በመሬት ሊዝ ሥርዓት ይተዳደራል። ሰው በከተማ መሬት ላይ የሚኖረው መብት በአጠቃላይ መሬቱን የመጠቀም ወይም የይዞታ መብት ነው። መሬቱን እንደ ተንቀሳቃሽ ንብረት በፍጹም ባለቤትነት መሸጥ አይደለም።
+
+### 2. ነባር ይዞታ ለምን ወደ ሊዝ ይቀየራል?
+
+በአንዳንድ ከተሞች ነባር ይዞታዎች በቀድሞ ሥርዓት ተይዘው ይቆያሉ። ይህ ሥርዓት ከዘመናዊው የሊዝ ሥርዓት ጋር የተለየ ሊሆን ይችላል።
+
+ነባር ይዞታው ሲሸጥ የሚከተሉት ምክንያቶች ሊኖሩ ይችላሉ፦
+- የይዞታ ሥርዓቱን ለማዘመን።
+- የአዲሱን ባለይዞታ መብት ለመወሰን።
+- የከተማ ፕላንን ለማስፈጸም።
+- የመሬት ክፍያን ለመወሰን።
+- የሊዝ ዘመንና ግዴታዎችን በሕግ ለመግለጽ።
+
+### 3. ሽያጭ ሲፈጸም በተግባር ምን ይከሰታል?
+
+ምሳሌ፦
+- ቀድሞ ባለይዞታው በነባር ሥርዓት የተያዘ 200 m² ይዞታ አለው።
+- ይዞታው በሽያጭ ሲተላለፍ የቢሮው ምርመራ ይደረጋል።
+- የቀድሞ ማስረጃ፣ የይዞታ ሁኔታ፣ የከተማ ፕላን፣ የሊዝ ሕግና የአካባቢው ደንብ ይመረመራሉ።
+- በሚመለከተው ሕግ መሠረት የሊዝ ይዞታ ምዝገባና ውል ሊደረግ ይችላል።
+
+### 4. ሁሉም ነባር ይዞታ ሲሸጥ ወደ ሊዝ ይቀየራል?
+
+ሁሉም ነባር ይዞታ በሽያጭ ብቻ ወደ ሊዝ ይቀየራል ብሎ በአጠቃላይ መወሰን አይቻልም።
+
+ይህ በሚከተሉት ላይ ይመሰረታል፦
+- የከተማው የሊዝ ደንብና መመሪያ።
+- የይዞታው ቀድሞ ሕጋዊ ሁኔታ።
+- የይዞታው ምዝገባና የማስረጃ አይነት።
+- የከተማው ፕላን።
+- የሽያጭ ወይም የውርስ ዝውውር መሆኑ።
+
+### 5. በስም ዝውውር ሥራ ላይ የሚደረግ ማረጋገጫ
+
+1. ይዞታው በምን ዓይነት የቀድሞ ማስረጃ እንደተያዘ መመርመር።
+2. በከተማው የሚተገበረውን የሊዝ ደንብ ወይም መመሪያ መመልከት።
+3. ሽያጩ ወደ ሊዝ ለመቀየር የሚያስገድድ ሕጋዊ ሁኔታ መሆኑን ማረጋገጥ።
+4. የሊዝ ዘመን፣ ክፍያ፣ የመሬት አጠቃቀምና የይዞታ መብት በሚመለከተው አካል እንዲወሰን ማድረግ።
+5. በሲስተሙ የይዞታውን ሁኔታ በትክክል ማስተካከል።
+6. የቀድሞውን መዝገብና የዝውውር ታሪክ አለማጥፋት።
+
+**የሥራ መርህ፦** ነባር ይዞታ ሲሸጥ ወደ ሊዝ መቀየሩ የሚፈጸመው በሕግና በከተማው የተፈቀደ ሥርዓት መሠረት ነው። የስም ዝውውር ባለሙያው በራሱ የሚወስነው ጉዳይ አይደለም።
+
+***
+
+## 💠 የከተማ ቦታ የይዞታ ሳይት አሰጣጥ /
+
+### 1. የይዞታ ማረጋገጫውን መመርመር
+
+የይዞታ ሳይት ፕላን እንዲሰራለት ማመልከቻ ሲቀርብ፣ መጀመሪያ የይዞታ ማረጋገጫውን ወይም በቢሮው የሚገኘውን የይዞታ መዝገብ ይመለከቱ።
+
+#### 1.1 የይዞታ ማረጋገጫ የምርመራ ዝርዝር
+
+- የባለይዞታው ሙሉ ስም — አቤበ መሆኑን።
+- የይዞታ ቁጥር / Parcel ID / UPI።
+- የይዞታው ስፋት — 200 m² መሆኑን።
+- የይዞታው አድራሻ — ከተማ፣ ቀበሌ፣ ክፍለ ከተማ።
+- የመሬት አጠቃቀም — በመዝገቡ የተመዘገበው።
+- የይዞታው የመሬት ሁኔታ — ነባር ወይም ሊዝ።
+- የሊዝ ውል ቁጥርና የሊዝ ዘመን — ካለ።
+- የይዞታው ድንበርና ኮርዲኔት መረጃ።
+- የስም ዝውውሩ በሲስተሙ መጠናቀቁን።
+
+#### 1.2 የይዞታውን ሁኔታ ማረጋገጥ
+
+አቤበ ይዞታውን ከበላይሁን ገዝቷል ብለን ብቻ የይዞታውን ሁኔታ አንቀይርም። በቢሮው መዝገብ ላይ የሚታየውን ሕጋዊ ሁኔታ እንመለከታለን።
+
+- ነባር ይዞታ በአቤበ ስም ተመዝግቧል፦ በነባር ሁኔታው መሠረት ሳይት ፕላን ያዘጋጃሉ።
+- ወደ ሊዝ ተቀይሯል፦ የሊዝ ውልና የተመዘገበውን የሊዝ ሁኔታ በሳይት ፕላኑ ላይ ያሳያሉ።
+- የስም ዝውውሩ ተፈጽሟል ነገር ግን በሲስተሙ አልተዘመነም፦ ከሳይት ፕላን ማዘጋጀት በፊት የመዝገቡን ማስተካከያ ያስፈጽማሉ።
+- የይዞታ ሁኔታው አልተረጋገጠም፦ ለሚመለከተው የመሬት አስተዳደር/ሊዝ ክፍል ያስተላልፋሉ።
+
+#### 1.3 የሳይት ፕላኑን ማዘጋጀት
+
+የይዞታው መረጃ ከተረጋገጠ በኋላ በGIS፣ CAD ወይም በቢሮው የካዳስተር ሲስተም ውስጥ የሳይት ፕላኑን ያዘጋጃሉ።
+
+በሳይት ፕላኑ ላይ በቢሮው የተፈቀደው ቅጽ መሠረት የሚከተሉት ይታያሉ፦
+- የይዞታው ድንበር።
+- የይዞታ ቁጥር።
+- የባለይዞታው ስም — አቤበ።
+- የይዞታው ስፋት — 200 m²።
+- የይዞታው አድራሻ።
+- የአጎራባች ይዞታዎች ቁጥር፣ ካርታው ካሳየ።
+- የመንገድ አቀማመጥ።
+- የአቅጣጫ ምልክት (North Arrow)።
+- የካርታ ሚዛን (Scale)።
+- የመለኪያ መስመር (Scale Bar)።
+- የኮርዲኔት ወይም የድንበር መረጃ፣ በተቋሙ መስፈርት መሠረት።
+
+#### 1.4 የሳይት ፕላኑን ማረጋገጥ
+
+ካርታውን ከማተሚያ ቤት በፊት የሚከተሉትን ይፈትሹ፦
+1. የባለይዞታው ስም ከማረጋገጫው ጋር ተመሳሳይ ነው?
+2. የይዞታ ቁጥሩ ትክክል ነው?
+3. ስፋቱ 200 m² ነው?
+4. የይዞታው ድንበር ከዲጂታል ካዳስተር መዝገቡ ጋር ይጣጣማል?
+5. የመንገድና የአጎራባች ይዞታዎች አቀማመጥ ትክክል ነው?
+6. የሊዝ/ነባር ይዞታ ሁኔታው በተቋሙ የተፈቀደው መሠረት ተገልጿል?
+7. የካርታው ሚዛንና የማተሚያ መጠኑ ትክክል ነው?
+
+#### 1.5 ለማተሚያ ቤቱ መላክ
+
+- ካርታው ከተመረመረና ከተፈቀደ በኋላ የመጨረሻውን PDF ወይም የማተሚያ ፋይል ይሰጣሉ።
+- የማተሚያ ወረቀት መጠንና ሚዛን ይገልጻሉ።
+- ማተሚያ ቤቱ የይዞታ ስም፣ ቁጥር፣ ስፋትና ድንበር እንዳይቀይር ያሳስባሉ።
+- ከታተመ በኋላ ከዲጂታል ፋይሉ ጋር ያወዳድራሉ።
+
+***
+
+## 💠 የቤት ዝርዝር ግምት አሰራር /
+
+**ይህ ክፍል ባዶ ይቆይ።**
+
+በዚህ ክፍል ምንም ጽሑፍ፣ የግምት ሂደት፣ ቀመር፣ የእቃ ዝርዝር ወይም የግምት ዋጋ አትጨምር። በኋላ የሚሰጠውን መረጃ ብቻ አስገባ።
+
+***
+
+## 💠 ቀጠና የሊዝ አመት /
+
+በተጠየቀው መዋቅር መሠረት የቀጠና፣ የቀጠና ዋጋ፣ ምድብና የሊዝ ዓመት ሰንጠረዥ አዘጋጅ። የተሰጡትን መረጃዎች ብቻ አስገባ፤ ያልተሰጡትን ክፍሎች ባዶ አድርገህ ተዋቸው።
+
+|ቀጠና|የቀጠና ዋጋ|ምድብ|የሊዝ ዓመት|ምድብ|
+|---|---|---|---|---|
+|መስኖ በር|____________|መኖሪያ|99|________|
+|ላይ ቦሌ|____________|ንግድ|75|________|
+|ታች ቦሌ|____________|____|____|________|
+
+***
+
+
+└── Yibe/
+    ├── Bank Acc/
+    ├── Email/
+    ├── GYM/
+    │   ├── Weekly Workout Plan (Monday–Sunday)
+    │   ├── Muscle Groups and Exercises
+    │   ├── Round-based Workout Engine
+    │   ├── READY / Exercise Countdown Timer
+    │   ├── Workout History and Progress
+    │   ├── Alarms and Notifications
+    │   ├── Exercise Image / Video Media
+    │   ├── JSON Workout Plan Import (merge / replace)
+    │   └── Settings
+    ├── የሚገዙ እቃ/
+    │   ├── ፈርኒቸር/
+    │   └── የቤት እቃ/
+    ├── የሚገዙ ልብሶች/
+    ├── cosmotics/
+    ├── food/
+    ├── asbeza/
+    └── የቀን ዉሎ/
+        ├── Monday
+        ├── Tuesday
+        ├── Wednesday
+        ├── Thursday
+        ├── Friday
+        ├── Saturday
+        └── Sunday
+
+
+
+===የBank Acc ገፅ ሲከፈት የባንክ መረጃዎች በተርታ ከላይ ወደ ታች ይታዩ።
+
+ለምሳሌ፦
+
+1. ኢባንክ
+2. Commercial Bank of Ethiopia
+3. Awash Bank
+4. Dashen Bank
+5. Bank of Abyssinia
+6. Wegagen Bank
+7. Nib International Bank
+8. Hibret Bank
+9. Oromia Bank
+10. Cooperative Bank of Oromia
+11. Bunna Bank
+12. Zemen Bank
+13. Berhan Bank
+14. Enat Bank
+15. Lion International Bank
+16. Addis International Bank
+17. Amhara Bank
+18. Tsedey Bank
+19. Siinqee Bank
+20. Goh Betoch Bank
+21. ZamZam Bank
+22. Hijra Bank
+23. Ahadu Bank
+24. Tsehay Bank
+
+እነዚህ የመጀመሪያ የባንክ ዝርዝር ምሳሌዎች ናቸው። የባንክ ዝርዝሩ ሊስተካከልና አዲስ ባንክ ሊጨመርበት የሚችል ይሁን።
+
+2.2 የባንክ መረጃ ገፅ
+
+እያንዳንዱ ባንክ ሲጫን የራሱ የተለየ ገፅ ይክፈት።
+
+በዚያ ገፅ ውስጥ የባንኩ መረጃ በሚከተለው መልኩ ይታይ፦
+
+1. የባንኩ ስም
+
+Bank Name: __________
+
+2. Account Number / የሂሳብ ቁጥር
+
+Acc No: __________
+
+3. ATM PIN / የATM ሚስጥራዊ ቁጥር
+
+ATM PIN: ********
+
+4. Mobile Banking Password / የሞባይል ባንክ የይለፍ ቃል
+
+Mobile Password: ********
+
+የግል መረጃዎቹ በእያንዳንዱ ባንክ ገፅ ውስጥ ተለይተው ይቀመጡ።
+
+2.3 የባንክ መረጃ ማስገቢያ
+
+በBank Acc ገፅ ላይ Add Bank የሚል ቁልፍ ይኑር።
+
+Add Bank ሲጫን የሚከተለው ቅጽ ይክፈት፦
+
+- Bank Name
+- Account Number
+- ATM PIN
+- Mobile Banking Password
+- Note (Optional)
+
+ከቅጹ በታች፦
+
+- Save
+- Cancel
+
+የሚሉ ቁልፎች ይኑሩ።
+
+Save ሲጫን የባንኩ መረጃ ተቀምጦ በBank Acc ገፅ ውስጥ በተርታ ይታይ።
+
+አዲስ ባንክ በተጨመረ ቁጥር 1፣ 2፣ 3፣ 4… እያለ ይደርደር።
+
+
+---
+
+3. Email / የኢሜይል እና Social Media መረጃ
+
+በYibe ውስጥ Email የሚል ክፍል አዘጋጅ።
+
+ይህ ክፍል የተለያዩ Email Accounts እና Social Media Accounts መረጃዎችን ለማስቀመጥ ይጠቅማል።
+
+3.1 Email ዝርዝር
+
+Email ገፅ ሲከፈት የተጨመሩ Email Accounts በተርታ ከላይ ወደ ታች ይታዩ።
+
+ለምሳሌ፦
+
+1. Email Account 1
+2. Email Account 2
+3. Email Account 3
+4. Email Account 4
+5. Email Account 5
+
+እያንዳንዱ Email Account የራሱ የተለየ ገፅ ይኖረው።
+
+3.2 Email Account የመረጃ ገፅ
+
+በእያንዳንዱ Email Account ገፅ ውስጥ የሚከተሉት መረጃዎች ይኑሩ፦
+
+1. Email Name / Email Address
+
+Email Name: __________
+
+2. Password / የይለፍ ቃል
+
+Password: ********
+
+3. Social Media Account
+
+Social Media: __________
+
+4. Social Media Username / Account Name
+
+Social Media Username: __________
+
+5. Social Media Password
+
+Social Media Password: ********
+
+3.3 Social Media የሚጠቀሙባቸው አማራጮች
+
+በSocial Media መረጃ ማስገቢያ ውስጥ የሚከተሉትን አማራጮች አካትት፦
+
+- TikTok
+- Facebook
+- YouTube
+- Instagram
+- Telegram
+- X / Twitter
+- Snapchat
+- Other
+
+ተጠቃሚው ከዝርዝሩ ውስጥ የሚጠቀምበትን Social Media መምረጥ ይችል።
+
+3.4 Add Name / Social Account
+
+በEmail ገፅ ላይ Add Email እና Add Social Account የሚሉ ቁልፎች ይኑሩ።
+
+Add Email
+
+Add Email ሲጫን የሚከተሉትን የሚያስገባበት ቅጽ ይክፈት፦
+
+- Email Name
+- Email Address
+- Password
+- Note (Optional)
+
+Save ሲጫን የEmail Account መረጃው ተቀምጦ በEmail ገፅ ላይ በተርታ ይታይ።
+
+Add Social Account
+
+Add Social Account ሲጫን የሚከተሉትን የሚያስገባበት ቅጽ ይክፈት፦
+
+- Social Media Platform
+- Account Name
+- Username / Email
+- Password
+- Note (Optional)
+
+Save ሲጫን የSocial Media Account መረጃው ተቀምጦ በEmail ገፅ ውስጥ ይታይ።
+
+ተጠቃሚው በተጨመሩ አካውንቶች ላይ Edit፣ Delete እና View Details ማድረግ ይችል።
+
+
+=========================================================
+FULL CONSOLIDATED REQUIREMENTS
+============================================================
+
+MASTER BUILD RULE / RECONCILIATION
+Create a complete Android application from scratch as a standalone Android Studio project. The references to “existing project”, “modify”, “patch”, or “preserve the existing project” in the source specifications describe the intended app features and UI behavior—not a requirement to locate or patch unavailable source code. No source project is provided. Therefore build a new project implementing the complete combined specification below. Do not discard or simplify any source-defined feature.
+
+Use the source requirements included below as the requirements of record. Preserve all names, examples, lists, data fields, workflows, categories, uncertain entries, and empty sections. Where the same feature appears repeatedly, merge the instructions into one implementation requirement without losing any distinct behavior or data. Apply these priority rules to resolve conflicts:
+- Package name is exactly com.yt.App (case-sensitive; retain the exact requested string).
+- App name is YT.
+- Root navigation is YT/, with Servey/ (the former YT land/service-flow main content) and Yibe/ as primary menu sections.
+- Do not duplicate content across roots or menu locations.
+- Yibe includes Bank Acc, Email, GYM (fully functional workout planner and training system), purchasing items, clothing, cosmetics, food, asbeza/grocery, and weekly daily-program/schedule features as specified below.
+- The land administration content belongs under Servey/ and remains separate from personal Yibe data.
+- Repeated navigation and menu-placement instructions are consolidated: items/clothings are accessible only under Yibe, not separately on the top-level menu.
+- Build a new project, but retain the specified UI style, interaction patterns, and features described as “existing”.
+- Do not invent personal data, legal values, classification codes, missing workflow details, or content for intentionally blank sections.
+
+IMPLEMENTATION REQUIREMENTS
+1. Implement every module, screen, category, list, field, action, route, import/export/media feature, and workflow described in this prompt.
+2. Implement working add/edit/delete/save/cancel/select/preview/show-hide/confirmation/navigation controls—not mock buttons.
+3. Use persistent local storage (Room or an equivalent stable database), migrations/version handling, and preferences where appropriate.
+4. Protect secrets with Android Keystore-backed encryption, strong cryptography, secure app-lock/authentication, masked fields, show/hide, secure recent-app screen, no sensitive logging, no unauthorized transmission, auto-lock, and confirmed clear-data flows. Include the warning/confirmation for ATM PIN storage.
+5. Implement media selection and preview with appropriate Android storage/photo-picker behavior.
+6. Implement schedule data and completion states independently for every day and time slot.
+7. Support small screens and Android 10 compatibility; readable Amharic text, validation, scrolling, empty/error states, and confirmations.
+8. Do not use in-memory-only persistence, fake controls, placeholder screens, or invented entries. Preserve deliberately blank sections as blank.
+9. Include Gradle, manifest, source, resources, database, navigation, tests as appropriate, and build the app. Report honestly whether build/test succeeded.
+10. Deliver the complete project as ZIP and a concise build/implementation report if file output is available.
+
+ADDITIONAL USER SPECIFICATION – LAND ADMINISTRATION / YT ROOT
+
+The user has provided a further specification for a YT/ land-administration module. It is an additional requirement to the complete original Yt.txt, not a replacement for it. Build this as a new, clearly separated YT/ module within the new app. Preserve the exact ROOT name, section names, order, labels, hierarchy, workflow steps, examples, blank fields, and cautions in the additional specification below. Do not delete or rewrite the original Yibe, Bank Acc, Email, GYM, security, data-storage, or navigation requirements. Keep the land-administration sections distinct from the Yibe personal-information sections. Do not invent missing legal rules, prices, lease years, map scales, category codes, or values. Keep the “የቤት ዝርዝር ግምት አሰራር” section empty as instructed. Implement the provided zoning classification as supplied, including uncertain/question-marked entries exactly as source data, and allow them to remain marked as uncertain rather than silently correcting them.
+
+The complete additional user specification must be included verbatim in the final project requirements and implemented in the appropriate screens/workflows:
+
+# ROOT: YT/
+
+## የከተማ መሬት አስተዳደር፣ የይዞታ ማረጋገጫ፣ የስም ዝውውር፣ የሳይት ፕላን አሰጣጥና የሊዝ መረጃ መዝገብ
+
+ይህን የሚከተለውን የሥራ መዋቅር በትክክል ጠብቀህ አደራጅ። የROOT ስም YT/ ነው። የእያንዳንዱን ክፍል ስም፣ ቅደም ተከተልና የሥራ ይዘት አትቀይር። ከዚህ በታች የተሰጡትን ጽሑፎች በትክክለኛው ክፍል አስገባ። ያልተሰጠ መረጃ አትፍጠር፤ ባዶ ክፍሎችን ባዶ አድርገህ ተዋቸው።
+
+***
+
+# YT/
+
+## 💠 የይዞታ ማረጋገጫ /
+
+### 1
+## የመጨረሻ መመሪያ
+
+1. የROOT ስም YT/ እንደተሰጠው ይቆይ።
+2. ሁሉንም ክፍሎች በተሰጠው ቅደም ተከተል አስቀምጥ።
+3. የቀድሞ የተዘረዘሩትን የሥራ ፍሰቶች አትቀንስ።
+4. የይዞታ ማረጋገጫ፣ የሳይት ፕላን፣ የካርታ ህትመትና የነባር ይዞታ ወደ ሊዝ የመቀየር አግባብ በተለያዩ ክፍሎች ይቆዩ።
+5. የቤት ዝርዝር ግምት አሰራር ክፍል ባዶ ይቆይ።
+6. የሊዝ ዓመት ሰንጠረዥ ውስጥ ያልተሰጡ ዋጋዎችና ምድቦች ባዶ ይቆዩ።
+7. አዲስ ሕጋዊ መረጃ፣ ዋጋ፣ የሊዝ ዘመን፣ የካርታ ሚዛን ወይም የከተማ መመሪያ በራስህ አትፍጠር።
+8. የተቋሙ የተፈቀደ ቅጽ፣ ሲስተምና የሥራ መመሪያ ካለ ከዚያ ጋር አስማማ።
+9. የሰነዶችን ስምና የሥራ ቅደም ተከተል አትቀይር።
+10. የመጨረሻውን ውጤት በሙሉ የተደራጀ የሥራ መመሪያ መልክ አዘጋጅ።
+
+## 💠 የቀጠና ምደባ
+
+│
+├── 1. መኖሪያ / RESIDENTIAL
+│   ├── መኖሪያ / Residential | R
+│   ├── ነባር መኖሪያ / Existing Residential | R1
+│   ├── ንጹህ ነባር መኖሪያ (?) / Pure Existing Residential (?) | R11
+│   ├── የታቀደ መኖሪያ / Proposed Residential | R2
+│   ├── ንጹህ የታቀደ መኖሪያ (?) / Pure Proposed Residential (?) | R21
+│   └── የተቀላቀለ የታቀደ መኖሪያ (?) / Mixed Proposed Residential (?) | R22
+│
+├── 2. አገልግሎት / SERVICES
+│   ├── አገልግሎት / Services | S
+│   ├── ትምህርት / Education | S1
+│   ├── መዋዕለ ሕፃናት / K.G. | S11
+│   ├── የመጀመሪያ ደረጃ ትምህርት ቤት / Primary School | S12 (?)
+│   ├── የሁለተኛ ደረጃ ትምህርት ቤት / Secondary School | S13 (?)
+│   ├── ቴሌቪዥን (?) / TV (?) | S16 (?)
+│   ├── ጤና / Health | S2
+│   ├── የጤና ጣቢያ / Health Center | S21 (?)
+│   ├── ደረጃ አንድ ሆስፒታል / Level One Hospital | S22 (?)
+│   ├── የእንስሳት ክሊኒክ / Animal Clinic | S23 (?)
+│   ├── ሲቪክ፣ ባህላዊና ማህበራዊ ድጋፍ / Civic, Cultural & Social Welfare | S3
+│   ├── ባለብዙ ዓላማ አዳራሽ / Multipurpose Hall | S34 (?)
+│   ├── ቤተ-መጻሕፍት / Library | S35 (?)
+│   ├── ሃይማኖት / Religion | S4
+│   ├── የኦርቶዶክስ ቤተ-ክርስቲያን / Orthodox Church | S41
+│   ├── የፕሮቴስታንት ቤተ-ክርስቲያን / Protestant Church | S42
+│   ├── የካቶሊክ ቤተ-ክርስቲያን (?) / Catholic Church (?) | S?
+│   ├── የውሃ ማጠራቀሚያ / Water Reservoir | S?
+│   ├── የሜትሮሎጂ ጣቢያ / Metrology Station | S?
+│   ├── ቴሌኮሙኒኬሽን / Telecommunication | S?
+│   ├── የቆሻሻ ማስወገጃና መጣያ ቦታ / Waste Disposal and Landfill Sites | S?
+│   ├── የማዘጋጃ ቤት መቃብር / Municipal Cemetery | S?
+│   └── የአጭር ጊዜ ሥልጠና ማዕከል / Short Term Training Center (FTC) | S?
+│
+├── 3. ንግድ / COMMERCE
+│   ├── ንግድ / Commerce | CO
+│   ├── ሆቴል፣ ማንኛውም ንግድ እና የንግድ ማዕከል (?) / Hotel, Commercial and Shopping Center (?) | CO1
+│   ├── ሳምንታዊ / አጠቃላይ ክፍት ገበያ / Weekly / General Open Market | CO21
+│   ├── ዕለታዊ ገበያ / ጉልት / Daily Market / Gult | CO22
+│   ├── የእንስሳት ገበያ / Livestock Market | CO23
+│   └── የሥራ ማስኬጃና አነስተኛ ምርት ገበያ (?) / Workshop & Small Scale Products Market (?) | CO?
+│
+├── 4. አስተዳደር / ADMINISTRATION
+│   ├── አስተዳደር / Administration | AD
+│   ├── የመንግሥት ቢሮ / Government Office | AD1
+│   ├── የክልል / የአካባቢ ቢሮ (?) / Regional / Local Office (?) | AD11 (?)
+│   ├── የከተማ አስተዳደር ቢሮ / Municipal / Urban Administration Office | AD12 (?)
+│   ├── የማህበረሰብ ፖሊስ / Community Policing | AD15
+│   └── የከተማ ማዘጋጃ ቤት / Town Municipality | AD18 (?)
+│
+├── 5. ማምረቻና ማከማቻ / MANUFACTURING & STORAGE
+│   ├── ማምረቻና ማከማቻ / Manufacturing & Storage | M
+│   ├── ትልቅና መካከለኛ ደረጃ ብክለት የሚያስከትል ኢንዱስትሪ / Large and Medium Scale Pollutant Industry | M11
+│   ├── የእንጨትና የብረት ሥራ / Wood & Metal Work | M131
+│   └── ብክለት የማያስከትል የኢንዱስትሪ ምርት መጋዘን / Non-Pollutant Industrial Product Warehouse | M2 (?)
+│
+├── 6. ትራንስፖርት / TRANSPORTATION
+│   ├── ትራንስፖርት / Transportation | T
+│   ├── የመኪና ማቆሚያ / ፓርኪንግ (?) / Parking (?) | T1
+│   ├── የመኪና ማቆሚያ / Car Parking | T2
+│   └── የጭነት ተርሚናል / Freight Terminal | T4
+│
+├── 7. መዝናኛ / RECREATION
+│   ├── መዝናኛ / Recreation | RE
+│   ├── የመጫወቻ ቦታ / Play Lot / Play Space | RE11
+│   ├── የሰፈር መጫወቻ ቦታ / Neighborhood Playground | RE12
+│   ├── የወጣቶች ማዕከል / Youth Center | RE13 (?)
+│   ├── የሥራ ደረጃ የስፖርት ሜዳ (?) / Work Level Sport Field (?) | RE15 (?)
+│   └── ፓርክና የአትክልት ቦታ / Park and Garden | RE?
+│
+├── 8. ደን / FOREST
+│   ├── ደን / Forest | F
+│   ├── መከላከያ ዞን / Buffer Zone | F1
+│   └── የተራራ አረንጓዴ ማዕቀፍ / Mountain Green Frame | F4
+│
+├── 9. የከተማ ግብርና / URBAN AGRICULTURE
+│   ├── የከተማ ግብርና / Urban Agriculture | A
+│   ├── የእንስሳት እርባታ / Animal Husbandry | A1
+│   └── የአትክልት ልማት / Horticulture | A2
+│
+└── 10. ልዩ ተግባር / SPECIAL FUNCTION
+    ├── ልዩ ተግባር / Special Function | SF
+    ├── ገደል፣ ጉሊና የወንዝ መስመር / Gorge, Gully, Stream Line | SF2
+    ├── የቆሻሻ መጣያ ቦታ (?) / Dumping Area (?) | SF?
+    └── የእርድ ቤት / Slaughter House | ST1
+
+SOURCE HANDLING
+
+The complete original Yt.txt content is reproduced below. Use it as the authoritative requirements list. If the source contains an apparent conflict between an earlier statement and a clearly later correction, follow the explicit correction and retain all non-conflicting requirements. Do not silently remove a conflict; mention it in the final report. If a source requirement depends on an unavailable image, logo, or other asset, implement the relevant asset-import placeholder/selection flow and report exactly which asset was not provided. Do not fabricate the user's personal assets.
+
+FINAL ACCEPTANCE CHECKLIST
+
+Before delivery, verify all of the following:
+- The app was created as a new standalone project, not as a patch to an existing project.
+- Every section and sub-section in Yt.txt is implemented and reachable.
+- All specified labels, categories, examples, and editable lists are included.
+- All forms, buttons, data operations, and navigation routes work.
+- Data persists after app restart.
+- Sensitive data is encrypted and protected according to the source.
+- Image/media import and display work.
+- All schedule/day/week requirements work as specified.
+- No required section or item was omitted.
+- The project builds successfully, or the exact build failure is reported honestly.
+- The delivered ZIP contains the complete new Android Studio project.
+
+Do not stop after writing an implementation plan. Proceed with creating, coding, building, testing, and packaging the new app as far as the environment allows.
+
+============================================================
+
+4. GYM / ጂም — WORKOUT PLANNER & TRAINING SYSTEM
+
+በYibe/ ውስጥ GYM/ የሚል ሙሉ ተግባራዊ ክፍል አዘጋጅ። የተለየ standalone app አትፍጠር፤ በአንድ YT Android application ውስጥ አዋህድ። ከታች ያለውን YT GYM source-code appendix እንደ implementation reference ተጠቀም። የGYM ሁሉም ገጾችና መረጃዎች በYibe/GYM/ ስር ብቻ ይቀመጡ።
+
+GYM FEATURES
+1. Weekly workout schedule — Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday. ቀናት እያንዳንዳቸው የራሳቸው muscle groups, exercises, order, rest-day state እና workout settings ይኑራቸው፤ በተለያዩ ቀናት ያለው መረጃ አይቀላቀል።
+2. Fully editable muscle groups and exercises — መጨመር፣ ማስተካከል፣ ማጥፋት፣ መደርደር እና ማስቀመጥ።
+3. Round-based workout engine — Round 1 → Round 2 → Round 3 (የround ብዛት በsettings ሊቀየር ይችላል)፤ round ከmuscle group ወደ muscle group በተወሰነው የexercise order ይቀጥል።
+4. Configurable READY countdown እና exercise countdown። የREADY ጊዜና የexercise ጊዜ በsettings ይቀየሩ።
+5. Auto-complete → DONE → next exercise flow። አንድ exercise ሲጠናቀቅ DONE ይታይ፣ ከዚያ በቀጣዩ exercise ይቀጥል። የround መጨረሻ ላይ ቀጣዩ round ይጀምር፤ ሁሉም rounds ሲጠናቀቁ WORKOUT COMPLETED → FINISH ይታይና ውጤቱ በHistory ይቀመጥ።
+6. Exercise media import — ለexercise ምስልና video በAndroid SAF / system picker ማስገባት፣ preview ማድረግና persistent URI permission ማስቀመጥ።
+7. Workout plan JSON import — Replace ወይም Merge ምርጫ። የsource JSON format እና fields በappendix ውስጥ እንዳሉ ጠብቅ፤ invalid JSON በግልጽ ስህተት አሳይ፣ ነባር መረጃን በድንገት አትሰርዝ።
+8. Weekly alarms — exact AlarmManager scheduling, notifications, alarm enable/disable/edit/delete, and rescheduling enabled alarms after device reboot. አስፈላጊ Android permissions በሚያስፈልጉበት ጊዜ ብቻ ጠይቅ።
+9. Workout history and progress dashboard — ከተጠናቀቁ እውነተኛ workout sessions መረጃ ብቻ አሳይ፤ dummy progress አትፍጠር።
+10. Settings persistence — timer values, rounds, alarms, preferences እና ተጠቃሚው የቀየራቸው ሌሎች settings በቋሚነት ይቀመጡ።
+11. Workout timer በscreen rotation ወይም UI recomposition ምክንያት እንዳይreset አድርግ። Active workout state በapp-scoped manager/service ይቆጣጠር።
+12. Local persistence — Room database, DAO, repository, MVVM + Flow. የworkout days, muscle groups, exercises, sessions, exercise completion, alarms, app settings, active workout state በተገቢው ሁኔታ ይቀመጡ።
+13. ሁሉም controls በእውነት ይስሩ፤ fake button, temporary in-memory-only storage ወይም የማይሰራ placeholder አትጠቀም።
+14. የእድሜ ተስማሚነትና ደህንነት ጠብቅ፤ ከመጠን በላይ ልምምድ እንዲደረግ አታበረታታ፣ የእረፍት ቀን/እረፍት እንዲኖር ፍቀድ፣ ህመም ወይም ማዞር ካለ ልምምዱን እንዲያቆም ገለልተኛ የደህንነት ማስታወሻ አሳይ።
+
+GYM NAVIGATION
+- Yibe main page ላይ GYM በተለየ card ይታይ።
+- GYM ሲጫን GYM Home / Weekly Workout Plan ይክፈት።
+- ከGYM ወደ workout day, exercise, timer, alarms, history, settings መሄድና ወደ ቀድሞ ገጽ መመለስ ይቻል።
+- GYM ከBank Acc, Email, Servey, shopping, clothing, cosmetics, food, asbeza እና daily schedule መረጃ ጋር አይቀላቀል።
+
+SOURCE JSON FORMAT
+```json
+{
+  "days": [
+    {
+      "name": "Monday",
+      "order": 1,
+      "isRestDay": false,
+      "rounds": 3,
+      "muscles": [
+        {
+          "name": "Biceps",
+          "order": 0,
+          "exercises": [
+            {"name": "Biceps Exercise 1", "number": 1, "round": 1, "countdownTarget": 20}
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+GYM FLOW VERIFICATION
+Home → Monday → Round 1 → Biceps Exercise 1 (READY 10 → exercise countdown 20→0) → DONE → next exercise → remaining muscle groups → next round → WORKOUT COMPLETED → FINISH → saved to History. Values shown here are source examples; keep timer settings configurable.
+
+GYM ACCEPTANCE TESTS
+- All seven days load and save independently.
+- Add/edit/delete/reorder day, muscle group and exercise operations work.
+- Round transitions and next-exercise flow work without skipping or duplicating exercises.
+- READY and exercise countdowns work; timer state survives rotation/recomposition.
+- FINISH saves a real session to history and progress dashboard.
+- Media import and persisted URI access work after app restart.
+- JSON Merge and Replace both work; malformed files do not corrupt saved data.
+- Alarms, notifications, permission handling and reboot rescheduling work on supported Android versions.
+- Settings and all workout data persist after app restart.
+
+5. የግል መረጃ ደህንነት / SECURITY
+
+ይህ ክፍል የባንክ መረጃ፣ Email Password እና Social Media Password ስለሚይዝ ከፍተኛ የደህንነት ጥበቃ ያስፈልገዋል።
+
+እባክህ የሚከተሉትን አስፈጽም፦
+
+1. የግል መረጃዎች በPlain Text እንዳይቀመጡ አድርግ።
+2. የSensitive Data መረጃዎችን በAES-256 ወይም በAndroid የተስማሚ ጠንካራ Encryption አሰራር ጠብቅ።
+3. Encryption Key በAndroid Keystore ውስጥ አስቀምጥ።
+4. የApp የመጀመሪያ መግቢያ ላይ Master Password ወይም Biometric Authentication አዘጋጅ።
+5. የባንክ PIN እና Password በመደበኛ ጽሑፍ እንዳይታዩ በነባሪ አስደብቅ።
+6. የPassword መረጃ ለማየት የዓይን ምልክት (Show / Hide) ይኑር።
+7. የApp ስክሪን ሲታይ በRecent Apps ውስጥ የግል መረጃ እንዳይታይ Secure Screen ተጠቀም።
+8. የSensitive Data መረጃዎች በLogcat ወይም Debug Logs ውስጥ እንዳይጻፉ አድርግ።
+9. የግል መረጃዎች ያለ ተጠቃሚው ፈቃድ ወደ Internet ወይም Cloud እንዳይላኩ አድርግ።
+10. የApp በራስ-ሰር Lock ጊዜ አዘጋጅ።
+11. የመረጃ ማስቀመጫው በተጠቃሚው የሚታይ የግል መረጃ ማስወገጃ (Delete All Data) አማራጭ ይኑረው።
+12. የATM PIN መረጃ እንዲቀመጥ ከተፈለገ በተለየ የጥንቃቄ ማስጠንቀቂያ እና በተጨማሪ የማረጋገጫ ደረጃ ብቻ አስገባ።
+
+
+---
+
+6. የመረጃ ማስቀመጫ / DATA STORAGE
+
+- የተጨመሩ ባንኮች በቋሚነት ይቀመጡ።
+- የባንክ መረጃዎች ከEmail መረጃዎች ጋር አይቀላቀሉ።
+- የEmail መረጃዎች ከSocial Media Accounts ጋር በተለየ መልኩ ይደራጁ።
+- የተጨመሩ መረጃዎች ከApp ውጣ ተመልሶ ሲከፈት አይጠፉ።
+- የእያንዳንዱ መረጃ የራሱ ID ይኑረው።
+- የEdit እና Delete አሰራር በትክክል ይሰራ።
+- የSensitive Data መረጃዎች በEncrypted Local Database ውስጥ ይቀመጡ።
+
+
+---
+
+7. የUI እና Navigation
+
+- የYibe ዋና ገፅ ከላይ ወደ ታች በተደራጀ መልኩ ይታይ።
+- Bank Acc፣ Email እና GYM በተለያዩ ካርዶች ይታዩ።
+- Bank Acc ሲጫን የባንኮች ዝርዝር ይክፈት።
+- Email ሲጫን የEmail Accounts ዝርዝር ይክፈት።
+- GYM ሲጫን የGYM Home / Weekly Workout Plan ገፅ ይክፈት።
+- ከእያንዳንዱ ገፅ ወደ ቀድሞው ገፅ መመለስ ይቻል።
+- የነባሩን YT App የUI ዲዛይን አትቀይር።
+- በAndroid 8-15 በትክክል እንዲሰራ አድርግ።
+
+
+---
+
+8. 
+💠 የቀጠና ምደባ /
+
+በዚህ ክፍል ውስጥ ቀደም ሲል የተዘጋጁትን 10 የቀጠና ምደባ ዋና ክፍሎች እና ከእያንዳንዱ በታች የተጠቀሱትን ንዑስ ምድቦች በሙሉ አስገባ።
+
+የ10ቱን ምድቦች ስም፣ የአማርኛ ስም፣ የEnglish ስም፣ የኮድ ምልክቶች፣ የምድብ ቅደም ተከተል እና በቀድሞው ዝርዝር ውስጥ የነበሩትን (?) ምልክቶች በትክክል ጠብቅ።
+
+ዋና ምድቦቹ፦
+
+1. Residential / መኖርያ
+2. Services / አገልግሎት
+3. Commerce / ንግድ
+4. Administration / አስተዳደር
+5. Manufacturing & Storage / ማምረቻ እና ማከማቻ
+6. Transportation / ትራንስፖርት
+7. Recreation / መዝናኛ
+8. Forest / ደን
+9. Urban Agriculture / የከተማ ግብርና
+10. Special Function / ልዩ ተግባር
+
+ከእያንዳንዱ ዋና ምድብ በታች በቀድሞው የተሰጡትን ንዑስ ምድቦች በሙሉ አስገባ። የተሰጡትን ኮዶች እና የምድብ ምልክቶች አትቀይር፣ አትተው፣ አትቀንስ።
+
+አስፈላጊ፦ የቀድሞው 10 ምድቦች ዝርዝር እና የእያንዳንዱ ንዑስ ምድብ ዝርዝር በፕሮጀክቱ ወይም በቀድሞው የተሰጠ የprompt መረጃ ውስጥ ካለ፣ ከዚያ በቀጥታ ውሰድ። በራስህ አዲስ ንዑስ ምድቦችን አትጨምር።
+
+C. የServey/ የአሰራር መስፈርቶች
+
+- የServey/ ዋና ክፍል ሲከፈት ሁሉም ንዑስ ክፍሎች በተደራጀ መልኩ ይታዩ።
+- የቀጠና ምደባ ምድቦች በተናጠል ይከፈቱ።
+- እያንዳንዱ ምድብ ሙሉ ሰንጠረዡን ያሳይ።
+- የAmharic፣ English እና code መረጃዎች በተለያዩ የሰንጠረዥ አምዶች ይታዩ።
+- የተሰጡትን ዝርዝሮች አትቀንስ።
+- የነባር አገልግሎቶችን አሰራር አትቀይር።
+
+
+3. GROCERY / ASBEZA SECTION (አስቤዛ)
+
+Create a new section named asbeza/ inside yibe/.
+
+This section must display grocery items in a table format.
+
+Table columns
+
+No.	Item Name (አይነት)	Quantity / Size (መጠን)
+
+1	ምስር	1 ኪሎ
+2	ስኳር	
+3	መኮረኒ	
+4	ፓስታ	
+5	እንቁላል	
+6	ቲማቲም	
+7	ሽንኩርት	
+8	ቃርያ	
+9	ሎሚ	
+10	በሶ	
+11	የለዉዝ ቅቤ	
+12	አቮካዶ	
+13	ሻይ ቅጠል	
+14	የሻይ ቅመም	
+15	...	
+
+
+Additional functionality
+
+- Allow users to add unlimited new grocery items.
+- Allow editing existing grocery item names.
+- Allow editing quantities and sizes.
+- Allow deleting items.
+- Add an Add Item (+) button.
+- Save changes automatically.
+- Display all grocery items in a clean, scrollable table.
+- Preserve the Amharic item names.
+- Keep previously saved items after restarting the application.
+
+4. DAILY PROGRAM / WEEKLY SCHEDULE (የቀን ዉሎ)
+
+Create a complete weekly schedule section inside yibe/.
+
+The schedule must contain all seven days:
+
+1. Monday
+2. Tuesday
+3. Wednesday
+4. Thursday
+5. Friday
+6. Saturday
+7. Sunday
+
+Schedule layout
+
+Each day must have its own table with three columns:
+
+Time	Program	Check
+
+12:30–1:30 AM	__________	☐
+1:30–2:30 AM	__________	☐
+2:30–6:00 AM	__________	☐
+6:00–7:30 AM	__________	☐
+7:30–10:00 AM	__________	☐
+10:00–11:00 PM	__________	☐
+11:00–12:30 PM	__________	☐
+12:30–1:00 PM	__________	☐
+1:00–2:00 PM	__________	☐
+2:00–2:30 PM	__________	☐
+
+
+Preserve the time ranges exactly as specified above.
+
+Program entry functionality
+
+- Every time slot must have an editable Program field.
+- Users can enter their planned activities for each time slot.
+- Save each program automatically.
+- Each time slot must have its own checkbox.
+- Users can check the box when they complete an activity.
+- Completed programs must remain checked after restarting the app.
+- Users can uncheck an activity if necessary.
+- Provide a Done button at the bottom of each day's schedule.
+- When Done is clicked, save the day's completion status.
+- Display completed and incomplete activities clearly.
+
+Weekly organization
+
+- Display all seven days vertically, one below another.
+- Use the same table layout for every day.
+- Clearly separate each day with a heading.
+- Allow users to scroll vertically through the entire weekly schedule.
+- Keep Monday through Sunday in the correct order.
+- Each day's program and completion status must be independent of the other days.
+
+Database requirements
+
+Use the existing Room Database architecture.
+
+Create or update the necessary entities, DAOs, and database operations for:
+
+- Cosmetics products
+- Food products
+- Grocery items
+- Weekly schedule
+- Daily program entries
+- Activity completion checkboxes
+
+Ensure that all records are stored persistently.
+
+

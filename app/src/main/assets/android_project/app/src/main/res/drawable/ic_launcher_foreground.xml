@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer champagne-gold geometric diamond/shield border within safe 66% zone -->
+    <path
+        android:strokeColor="#C8AA6E"
+        android:strokeWidth="2.8"
+        android:fillColor="#191611"
+        android:pathData="M54,24 L78,34 L78,58 C78,72 67,81 54,86 C41,81 30,72 30,58 L30,34 Z" />
+    <path
+        android:strokeColor="#E8D2A6"
+        android:strokeWidth="1.0"
+        android:fillColor="#00000000"
+        android:pathData="M54,28 L74,36.5 L74,57.5 C74,69 65,77 54,81.5 C43,77 34,69 34,57.5 L34,36.5 Z" />
+    <!-- Crisp 'Y' monogram stroke on left -->
+    <path
+        android:fillColor="#F2E8D5"
+        android:pathData="M37,43 L42.5,43 L46.5,51.5 L50.5,43 L56,43 L49,56 L49,66 L44,66 L44,56 Z" />
+    <!-- Crisp 'T' monogram stroke in bright gold on right -->
+    <path
+        android:fillColor="#C8AA6E"
+        android:pathData="M56.5,43 L71,43 L71,47.5 L66,47.5 L66,66 L61.5,66 L61.5,47.5 L56.5,47.5 Z" />
+    <!-- Emerald pulse dot accent -->
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M54,70.5 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+</vector>

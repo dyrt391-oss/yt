@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.YT" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#141414</item>
+    </style>
+</resources>

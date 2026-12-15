@@ -1,4 +1,4 @@
-name: Build yt APK
+name: Build YT APK
 
 on:
   workflow_dispatch:
@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   build-apk:
-    name: Build yt (Debug APK)
+    name: Build YT (Debug APK)
     runs-on: ubuntu-latest
 
     steps:
@@ -189,7 +189,7 @@ jobs:
             cp "$PKG_FILE" "$ASSET_PATH"
             gh release create "build-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}" "$ASSET_PATH" \
               --target "${GITHUB_SHA}" \
-              --title "yt #${GITHUB_RUN_NUMBER}" \
+              --title "YT #${GITHUB_RUN_NUMBER}" \
               --notes "Built automatically by CTA APK BUILD" \
               --latest
           fi

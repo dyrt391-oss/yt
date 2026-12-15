@@ -3,10 +3,10 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 android {
-    namespace = "com.yt.app"
+    namespace = "com.cta.app"
     compileSdk = 35
     defaultConfig {
-        applicationId = "com.yt.app"
+        applicationId = "com.cta.app"
         minSdk = 21
         targetSdk = 35
         versionCode = 1

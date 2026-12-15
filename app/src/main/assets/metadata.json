@@ -1,0 +1,8 @@
+{
+  "name": "Remix  YT",
+  "description": "YT Urban Land Administration (Servey) and Personal Management (Yibe) application with encrypted vault, workout engine, and daily schedule.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

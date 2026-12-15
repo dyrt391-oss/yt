@@ -1,0 +1,10 @@
+-keep class com.yt.App.data.** { *; }
+-keep class com.yt.App.youtube.** { *; }
+-keep class com.yt.App.gym.** { *; }
+-keep class com.yt.App.cooking.** { *; }
+-keep class com.yt.App.media.** { *; }
+-keep class com.yt.App.security.** { *; }
+-keep class com.yt.App.alarm.** { *; }
+-keep class com.yt.App.survey.** { *; }
+-keep class com.yt.App.util.** { *; }
+-dontwarn java.awt.**

@@ -1,0 +1,1921 @@
+# YT APP — COMPLETE MASTER UPGRADE & INTEGRATION PROMPT
+# የነባሩን YT Android Application ሳይቀንስ የሚያሻሽል አንድ ወጥ የሙሉ ሲስተም መመሪያ
+
+## 0. ዋና ዓላማና የትእዛዙ ቅድሚያ
+
+ይህ መመሪያ ለነባሩ YT Android Application የሚደረግ ሙሉ ማሻሻያ፣ የክፍሎች ማስፋፊያ፣ አዲስ ባህሪያት መጨመር፣ የዳታቤዝ ማሻሻያና የአሰራር ሙከራ መመሪያ ነው።
+
+የማይታለፉ መርሆዎች፦
+1. አሁን ያለውን YT project በመጀመሪያ መመርመር፤ ከዚያ ብቻ ማሻሻያ ማድረግ።
+2. አፕሊኬሽኑን ከዜሮ እንደገና አትገንባ።
+3. የነበሩ ስክሪኖች፣ ክፍሎች፣ navigation፣ database፣ user data፣ design፣ branding እና የሚሰሩ ተግባራትን አትሰርዝ፣ አትቀይር፣ አታበላሽ።
+4. አዲስ ክፍል ሲጨመር በትክክለኛው የወላጅ ክፍል ስር አስገባ።
+5. ነባር component፣ repository፣ database table/entity፣ navigation route ወይም service ካለ በተቻለ መጠን እንደገና ተጠቀም፤ የተደጋገሙ ክፍሎችን አትፍጠር።
+6. የሚታዩ የUI ክፍሎች ብቻ አይደሉም፤ ሁሉም ቁልፎች፣ ማስገቢያዎች፣ ማስላቶች፣ ፍለጋዎች፣ alarms፣ save/edit/delete፣ export/import እና navigation በእውነት መስራት አለባቸው።
+7. የተጠቃሚውን ዳታ አትተካ፣ አትጥፋ፣ በነባር መረጃ ላይ አትጻፍ። Database migration ደህንነቱ የተጠበቀ መሆን አለበት።
+8. አስፈላጊ መረጃ በተጠቃሚው ካልተሰጠ አትፍጠር፤ ባዶ አስቀምጥ ወይም በግልጽ ሁኔታ ጠይቅ።
+9. በአማርኛ እና English ጽሑፎች ትክክለኛ የUnicode ድጋፍ ይኑር።
+10. በስልክ፣ tablet እና በሚደገፍ ሌላ ስክሪን መጠን ላይ responsive ይሁን።
+11. እያንዳንዱ ክፍል የራሱ የዳታ አያያዝ ይኑረው፤ በሚያስፈልግበት ቦታ ብቻ በቁጥጥር የተደረገ integration ይኖር።
+12. ተግባር እስካልተገነባና እስካልተፈተነ ድረስ “ተጠናቋል” አትበል።
+
+የመመሪያ ቅድሚያ፦ በዚህ አዲስ የተጠየቀው የYT ዋና አደረጃጀት የnavigation መዋቅርን ይወስናል። ከዚህ በታች የተጠቀሱት የቀድሞ ዝርዝር መመሪያዎች ደግሞ የእያንዳንዱን ባህሪ ዝርዝር ይወስናሉ። በሁለቱ መካከል የሚመስል ልዩነት ካለ ነባር ተግባርን ሳይሰርዝ አዲሱን መዋቅር ከቀድሞው ዝርዝር ባህሪ ጋር አጣጥም።
+
+---
+
+## 1. የመጨረሻ YT ROOT አደረጃጀት
+
+የሚታየውና የሚሰራው ዋና መዋቅር፦
+
+YT/
+├── Survey/
+│   ├── draw plan/
+│   ├── የቤት ዝርዝር ግምት/
+│   ├── የቀጠና ምደባ/
+│   ├── ቀጠና የሊዝ አመት/
+│   ├── ቅፅ/
+│   ├── የከተማ መሬት አስተዳደር አገልግሎት/
+│   └── Calculator/
+│
+├── Yibe/
+│   ├── የቀን ውሎ/
+│   ├── GYM/
+│   ├── Bank/
+│   ├── EMail/
+│   ├── ቁጠባ/
+│   ├── ኮከብ/
+│   ├── ምግብ/
+│   │   ├── የምግብ አሰራር/
+│   │   ├── asbeza/
+│   │   └── food/
+│   └── የሚገዙ/
+│       ├── ፈርኒቸር/
+│       ├── የቤት እቃ/
+│       └── የሚገዙ ልብሶች/
+│
+└── YouTube/
+    ├── record/
+    └── video edit/
+
+ማስታወሻዎች፦
+- `draw plan` በSurvey ስር ይቆይ። ቀድሞ የነበረው DrawPlan ዝርዝር መመሪያ ከታች ይተገበር።
+- `Calculator/` በSurvey ስር የሚሰራ ሙሉ scientific calculator ነው።
+- `YouTube/` በYT ዋና ደረጃ ላይ ይጨመር፤ `record/` እና `video edit/` ለጊዜው ባዶ ይሁኑ። የወደፊት መጠቀሚያቸውን የሚያመለክት ባዶ ገጽ ብቻ ሊኖራቸው ይችላል፤ ያልተጠየቀ ተግባር አትፍጠር።
+- ቀድሞ የነበሩ ወርሃዊ መከታተያ፣ daily tracker፣ recipe፣ workout እና ሌሎች ባህሪያት አይጥፉ፤ በተገቢው የአዲሱ መዋቅር ክፍል ውስጥ ይቀጥሉ።
+- `የምግብ አሰራር/` ቀድሞ የተገለጸውን የEthiopian Cooking & Recipe Management ሙሉ ተግባር ይይዛል። `asbeza/` እና `food/` የተለያዩ ንዑስ ክፍሎች ሆነው ይቀመጡ።
+- `Bank/` እና `EMail/` አዲስ የnavigation ክፍሎች ናቸው፤ በነባር project ውስጥ የሚሰሩ ባህሪያት ካሉ እነሱን ተጠቀም። ያልተገናኘ የባንክ ወይም የኢሜይል አገልግሎት እንደተገናኘ አታስመስል፤ የግል መረጃን በደህንነት አስተዳድር።
+- የሚታዩ ስሞች እንደተጠየቁት ይጠበቁ፤ በኮድ ውስጥ ደግሞ የተረጋጋ package/class/route naming ተጠቀም።
+
+---
+
+## 2. YT GLOBAL HEADER — ሰዓት፣ ቀን፣ ፍለጋ
+
+### 2.1 ከስልኩ ጋር የተገናኘ ሰዓትና ቀን
+በYT ዋና ገጽ ላይ ከስልኩ Android system clock ጋር በቀጥታ የሚሰራ የሰዓትና የቀን ማሳያ ጨምር። ይህ ክፍል ለሁሉም የYT ንዑስ ክፍሎች ተጠቃሚ የሚሆን shared service/component ይኑረው።
+
+የሚያሳየው፦
+- ሰዓት፦ ምሳሌ `1:00 AM`።
+- የኢትዮጵያ ቀን፦ በኢትዮጵያ ካሌንደር ዓ.ም. ቀን/ወር/ዓመት።
+- የGregorian/European ቀን፦ ቀን/ወር/ዓመት።
+- የሳምንቱ ቀን።
+- የሰዓት ክልል/AM-PM።
+
+የስራ መስፈርቶች፦
+1. የስልኩን system time፣ date፣ locale እና timezone ተጠቀም።
+2. የኢትዮጵያ ካሌንደር እና Gregorian calendar መቀየሪያ በተረጋገጠ የቀን ስሌት ይሰራ፤ የወር ርዝመት፣ ጳጉሜን እና የዘመን ልዩነት በትክክል ይያዙ።
+3. ምሳሌዎቹ `21/05/2019` እና `28/03/2027` የማሳያ ምሳሌዎች ብቻ ናቸው፤ የስልኩ ቀን እንደሆኑ በግድ አትጠቀም።
+4. የቀን መቀየሪያውን በተለያዩ ወራት፣ የዓመት መጨረሻ፣ ጳጉሜን፣ leap-year እና timezone ለውጥ ፈትሽ።
+5. የስልኩ ሰዓት/ቀን ሲቀየር በትክክል ይዘምን። የተጠቃሚውን system setting በራስ-ሰር አትቀይር።
+6. በየትኛውም YT ንዑስ ክፍል ውስጥ ተመሳሳይ የቀን/ሰዓት service እንዲጠቀም አድርግ።
+7. ቀን ለመምረጥ የኢትዮጵያ እና Gregorian እይታ አማራጭ አድርግ፤ በdatabase ውስጥ የተረጋጋ canonical date/time አስቀምጥ።
+
+### 2.2 የYT ዋና Search Bar
+በYT main screen ላይ የሚሰራ global search bar ጨምር።
+- ተጠቃሚው ሲጽፍ በYT ውስጥ ያሉ ክፍሎች፣ ንዑስ ክፍሎች፣ ሰነዶች፣ ርዕሶች፣ የተቀመጡ መረጃዎችና የጽሑፍ ይዘቶች በቅጽበት ወይም በትንሽ debounce ጊዜ ይፈለጉ።
+- የሚዛመዱ ውጤቶችን በሚታወቅ ርዕስ፣ ክፍል ስም እና አጭር ቅድመ እይታ አሳይ።
+- ውጤት ሲጫን ወደ ትክክለኛው ክፍል ወይም ሰነድ ይክፈት።
+- በAmharic እና English ፍለጋ ይደገፍ።
+- ፍለጋ በcase-insensitive እና በተቻለ መጠን በቋንቋ ልዩነት የሚቋቋም ይሁን።
+- የተደጋገሙ ውጤቶችን አሳይ፤ አትደብቅ። ውጤቶችን በክፍል ምድብ አደራጅ።
+- የሚፈለገው መረጃ ከሌለ ግልጽ “ምንም ውጤት አልተገኘም” መልዕክት አሳይ።
+- የግል መረጃ በsearch results ውስጥ ከፈቃድ ውጭ አታሳይ።
+- Search indexing ከአዲስ መረጃ ጋር ይዘምን፤ የተሰረዘ ዳታ ከውጤት ይወገድ።
+
+---
+
+## 3. SURVEY ክፍል — አጠቃላይ
+
+በSurvey ስር የሚከተሉትን ክፍሎች አስገባ፦
+- draw plan
+- የቤት ዝርዝር ግምት
+- የቀጠና ምደባ
+- ቀጠና የሊዝ አመት
+- ቅፅ
+- የከተማ መሬት አስተዳደር አገልግሎት
+- Calculator
+
+እያንዳንዱ ክፍል የራሱ የስራ ገጽ፣ የዳታ ማከማቻ፣ የፍለጋ እና የማስተካከያ ተግባር ይኑረው። የነባሩ Survey ወይም Land Administration ባህሪ ካለ በመጀመሪያ መርምር፤ አዲስ duplicate አትፍጠር።
+
+### 3.1 draw plan
+የቀድሞው DrawPlan መመሪያ በዚህ prompt መጨረሻ በተሟላ ሁኔታ ተጠብቆ ይተገበር። የSITE ስም አይቀየር፤ አዲስ duplicate drawing module አይፈጠር።
+
+### 3.2 የቀጠና ምደባ
+የቀጠና ምደባ መረጃን ለማስገባት፣ ለማስተካከል፣ ለማስቀመጥ፣ ለመፈለግ እና ለማየት የሚያስችል ክፍል አድርግ። የቀጠና ስም፣ ኮድ፣ የመሬት አጠቃቀም/ዓይነት፣ የተመደበበት መረጃ እና ማስታወሻ የሚጨመሩ መስኮች እንዲሆኑ አድርግ። የተጠቃሚው የሰጠው መረጃ ብቻ እንደ እውነት አስቀምጥ፤ ያልተሰጡ የሕግ ኮዶችን ወይም የቀጠና ደንቦችን አትፍጠር።
+
+### 3.3 ቀጠና የሊዝ አመት
+በቀጠና የሊዝ አመት የሚመዘገቡ መረጃዎችን በቀጠና፣ በዓመት እና በተጠቃሚው የሚያስገባው ሌላ መለያ ማደራጀት የሚችል አድርግ። ፍለጋ፣ edit፣ delete፣ sort፣ filter እና export ይኖሩት። የሊዝ ዓመት ወይም የውል ውሂብ በራስ-ሰር አትገምት።
+
+### 3.4 የከተማ መሬት አስተዳደር አገልግሎት
+የነባሩን የአገልግሎት ፍሰት እና የስራ ሂደት በመጠበቅ የሚሰራ የመዝገብ/የአገልግሎት ክፍል አድርግ። የይዞታ ማረጋገጫ፣ የነባር የከተማ ቦታ ይዞታ ማረጋገጫ፣ የስም/ንብረት ዝውውር፣ ቅየሳ፣ የቤት ካርታ እና የሰነድ አያያዝ ከነባር project ውስጥ የተገለጹ ሂደቶችን አትቀንስ። የተጠቃሚውን የስራ ሂደት፣ ቅጾችና የሕግ መረጃ በራስ-ሰር አትቀይር።
+
+---
+
+## 4. የቤት ዝርዝር ግምት — ሙሉ የግንባታ ግምት ሲስተም
+
+ይህ በ`YT/Survey/የቤት ዝርዝር ግምት/` ስር የሚሰራ ሙሉ የግንባታ ግምት ክፍል ነው። የተጫነውን የማጣቀሻ ሰነድ/ምስል የA4 አቀማመጥ እንደ design reference ተጠቀም። የማጣቀሻው ይዘት ካልታየ አትገምት፤ በሚገኘው መረጃ መሠረት አዘጋጅ።
+
+### 4.1 ዋና የማስገቢያ መረጃ
+ከላይ በመሃል `የቤት ዝርዝር ግምት` የሚል ርዕስ አሳይ። የሚከተሉትን editable fields አቅርብ፦
+- የባለቤት ሙሉ ስም
+- የቤት አድራሻ
+- የቤት ዓይነት
+- የመሬት ስፋት
+- የግንባታ ስፋት
+- የግምት ቀን
+- የገማች ስም
+- የሰነድ ቁጥር
+
+### 4.2 ሀ/ የመጀመሪያ የሥራ ዝርዝር
+- በመጀመሪያ 3 ባዶ ረድፎች ፍጠር።
+- አምዶች፦ `ተ.ቁ`፣ `የሥራው ዝርዝር`፣ `ዋጋ (ብር)`።
+- የሥራ ስሞችና ዋጋዎች ተጠቃሚው በእጅ ያስገባል። ቀድሞ የተዘጋጀ የሥራ ስም/ዋጋ አትሙላ።
+- ራስ-ሰር የረድፍ ቁጥር፣ editable Amharic description እና numeric amount field ይኑር።
+- `ረድፍ ጨምር` እና `ረድፍ አስወግድ` ይኑሩ።
+- `የሀ/ ክፍል ድምር` በቅጽበት ይሰላ።
+
+### 4.3 ለ/ ሁለተኛ የሥራ ዝርዝር
+- በመጀመሪያ 9 ባዶ ረድፎች ፍጠር።
+- አምዶቹ ከሀ/ ክፍል ጋር ተመሳሳይ ናቸው።
+- ስምና ዋጋ በተጠቃሚው በእጅ ይገባሉ።
+- `ረድፍ ጨምር`፣ `ረድፍ አስወግድ`፣ `ስም አስገባ` እና `ዋጋ አስገባ` የሚሉ ተግባራት ይኑሩ።
+- ተጨማሪ ረድፎች ያለ ቁጥር ሊጨመሩ ይችላሉ።
+- `የለ/ ክፍል ድምር` በቅጽበት ይሰላ።
+
+### 4.4 ጠቅላላ የቤት ግምት
+Formula:
+`የሀ/ ክፍል ድምር + የለ/ ክፍል ድምር`
+
+`ጠቅላላ ድምር (ሀ+ለ)` በግልጽ የrectangular border ውስጥ አሳይ። ባዶ ረድፎችን ተወው፤ የጽሑፍ መስኮችን እንደ ቁጥር አትቁጠር። ትክክለኛ decimal arithmetic ተጠቀም፤ ሁለት የdecimal ቦታዎች አሳይ።
+
+### 4.5 የመሬት ዋጋ
+ከጠቅላላ የቤት ግምት በታች `የመሬት ዋጋ` የሚል editable numeric field አቅርብ። ዋጋው በተጠቃሚው ይገባል።
+
+### 4.6 TOTAL SUM WITH LAND VALUE
+Formula:
+`ጠቅላላ የቤት ግምት + የመሬት ዋጋ`
+
+የAmharic ርዕስ `ጠቅላላ ድምር ከመሬት ዋጋ ጋር` እና English technical label `TOTAL SUM WITH LAND VALUE` አሳይ። ውጤቱ በግልጽ ሁኔታ ይታይ፤ ማንኛውም የግንባታ ወይም የመሬት ዋጋ ሲቀየር ወዲያውኑ ይዘምን።
+
+### 4.7 የመቶኛ ማስሊያ
+Display:
+`ጠቅላላ ድምር × ____ % = ______ ብር`
+
+- editable custom percentage field።
+- quick buttons: `2% | 3% | 4% | 5% | 6% | 7% | 8% | 10%`።
+- Formula: `(TOTAL SUM WITH LAND VALUE × Percentage) ÷ 100`።
+- ምሳሌ፦ 3,000,000.00 × 2% = 60,000.00 ብር።
+- ጠቅላላ ድምር፣ የመሬት ዋጋ ወይም percentage ሲቀየር ውጤቱ በቅጽበት ይዘምን።
+- Percentage እና ውጤቱ ከግምት ሰነዱ ጋር ይቀመጡ።
+
+### 4.8 የሰነዱ አቀማመጥ
+የማተሚያው ሰነድ A4 portrait ነጭ ገጽ እንዲሆን አድርግ። በውስጡ፦
+- በመሃል የAmharic heading።
+- ከላይ የባለቤት/ንብረት መረጃ።
+- Section A 3 የመጀመሪያ ባዶ ረድፎች።
+- Section B 9 የመጀመሪያ ባዶ ረድፎች።
+- የረድፍ ቁጥር በግራ፣ የሥራ መግለጫ በመሃል፣ dotted leader lines፣ ዋጋ በቀኝ።
+- የእያንዳንዱ ክፍል subtotal።
+- ዋና total በrectangular border።
+- የመሬት ዋጋ፣ total with land value እና percentage በታች።
+- የAmharic font embedding/Unicode support።
+
+የስልክ ማስገቢያ ገጽ ለመጠቀም ቀላል ይሁን፤ የሚታተመው ግን የA4 ኦፊሴላዊ አቀማመጥን ይጠብቅ።
+
+### 4.9 Live Preview
+ሁለት እይታዎች ይኑሩ፦
+1. `የማስገቢያ ገጽ`
+2. `የሰነድ ማሳያ`
+
+የሥራ ስሞች፣ ዋጋዎች፣ የመሬት ዋጋ እና percentage ሲቀየሩ የሰነድ ማሳያው ወዲያውኑ ይዘምን። የሚታተመውን ውጤት በትክክል ያሳይ።
+
+### 4.10 የግምት ሰነድ አስተዳደር
+Buttons:
+- አዲስ ግምት
+- አስቀምጥ
+- አስተካክል
+- እንደገና ክፈት
+- ፈልግ
+- ሰርዝ
+- የቀድሞ ግምቶች
+
+የሚከተሉትን ሁሉ አስቀምጥ፦ property info፣ ሁሉም የሥራ ስሞችና ዋጋዎች፣ Section A/B subtotals፣ building total፣ land value፣ total with land value፣ percentage፣ percentage result፣ date እና document number።
+
+### 4.11 Export / Print / Share
+- PDF አውጣ
+- አትም
+- Excel አውጣ
+- ሰነድ አጋራ
+
+PDF በA4 አቀማመጥ፣ ትክክለኛ Amharic font፣ ትክክለኛ ድምር፣ ያልተቆረጠ ጽሑፍ፣ ያልተደራረቡ ረድፎች እና ትክክለኛ page breaks ይኖሩት።
+
+### 4.12 የስሌት ማረጋገጫ
+- ዜሮ ወይም ከዚያ በላይ የሆኑ valid numerical values ብቻ ተቀበል።
+- Decimal values ይፈቀዱ።
+- Currency በthousands separator እና በሁለት decimal places አሳይ።
+- የተሳሳተ percentage/negative value አትቀበል፤ ለተጠቃሚው ግልጽ ማስጠንቀቂያ አሳይ።
+- የተጠቃሚውን የጻፈውን እሴት በድብቅ አትቀይር።
+- በትክክለኛ decimal arithmetic አስላ።
+- በUI፣ database፣ PDF እና Excel የሚታዩ ውጤቶች አንድ ዓይነት መሆናቸውን ፈትሽ።
+
+---
+
+## 5. SURVEY / Calculator — ሙሉ Scientific Calculator
+
+በ`YT/Survey/Calculator/` ስር በእውነት የሚሰራ scientific calculator ጨምር።
+- መደበኛ ስሌቶች፦ `+ − × ÷`፣ decimal፣ percentage፣ brackets፣ sign change፣ clear፣ backspace።
+- Scientific functions፦ `sin`፣ `cos`፣ `tan`፣ inverse trigonometric functions፣ `sin⁻¹`፣ `cos⁻¹`፣ `tan⁻¹`፣ `log`፣ `ln`፣ `√`፣ `x²`፣ `xʸ`፣ `π`፣ `e`፣ factorial፣ `1/x`።
+- Degree/Radian መቀየሪያ።
+- የስሌት ቅድሚያ (operator precedence) በትክክል ይሰራ።
+- ትክክለኛ parentheses parsing፣ decimal handling እና error handling።
+- History አስቀምጥ፤ የቀድሞ ስሌትን እንደገና ማስገባት ይቻል።
+- በስልክ ስክሪን ላይ የሚመች ቁልፍ አቀማመጥ።
+- Divide by zero፣ invalid expression፣ overflow እና domain errors በግልጽ መልዕክት ይያዙ።
+- የማስላት ውጤት እንደ ትክክለኛ numeric value ይቀመጥ፤ የማሳያ ቅርጸት ብቻ ከስሌቱ ይለይ።
+
+---
+
+## 6. ቅፅ — PDF ሰነድ ማስተዳደርና ይዘት ጠብቆ ማስተካከያ
+
+በ`YT/Survey/ቅፅ/` ውስጥ በገጹ የሚገቡ PDF files በተገቢ ሁኔታ የሚደረድርና የሚያሳይ ሙሉ PDF management/editor system አድርግ።
+
+### 6.1 PDF Import & Organization
+- Android file picker በመጠቀም PDF ማስገባት።
+- በሰነድ ስም፣ ቀን፣ ምድብ እና የተጠቃሚው የሰጠው መለያ መደርደር።
+- Sort by name/date/last modified/category።
+- Search፣ rename፣ move category፣ delete (ከማረጋገጫ በኋላ)፣ favorite እና recent files።
+- PDF ይዘት ማሳያ፣ page navigation፣ zoom in/out፣ fit width/page እና scroll።
+
+### 6.2 PDF Content Editing
+የPDF ይዘትን በተቻለ መጠን ጠብቆ የሚከተሉትን ማስተካከያዎች የሚያስችል አድርግ፦
+- ጽሑፍ መጨመር።
+- የሚቻል ከሆነ ጽሑፍ ማስተካከል/መቀየር።
+- ጽሑፍ መሰረዝ ወይም በተገቢ ሁኔታ redact ማድረግ።
+- አዲስ ጽሑፍ በገጹ ላይ በተመረጠ ቦታ መጻፍ።
+- Highlight፣ underline፣ note/comment፣ freehand annotation።
+- የገጽ ማዞር፣ የገጽ ቅደም ተከተል ማስተካከል፣ ገጽ መጨመር/ማስወገድ እና የተለየ PDF ማዋሃድ/መክፈል ከተደገፈ።
+
+አስፈላጊ የPDF ገደቦች፦
+- ብዙ PDF ዎች scanned/image-based ሊሆኑ ይችላሉ፤ በእነዚህ ላይ የመጀመሪያውን ጽሑፍ በቀጥታ ማስተካከል ላይቻል ይችላል። OCR አማራጭ አቅርብ፣ ነገር ግን የOCR ውጤት ሊሳሳት እንደሚችል አሳይ።
+- የመጀመሪያውን PDF በቀጥታ አትጻፍበት፤ አዲስ edited copy አውጣ።
+- የመጀመሪያውን layout፣ images፣ tables፣ fonts፣ page size እና alignment በተቻለ መጠን ጠብቅ።
+- በማይቻልበት ጊዜ ገደቡን ግልጽ አድርግ፤ የማይቻለውን እንደተሳካ አትናገር።
+- እያንዳንዱ edit በUndo/Redo እና Save As ይደገፍ።
+- የተመረጠውን PDF በራስ-ሰር ወደ ሌላ ይዘት አትቀይር።
+
+---
+
+## 7. YIBE — ዋና ክፍሎችና ተግባራት
+
+በ`Yibe/` ስር ከላይ በተጠቀሰው ROOT መሠረት የሚከተሉትን አስገባ።
+
+### 7.1 የቀን ውሎ
+የቀን ውሎ ክፍል የቀን እቅድ፣ የተፈጸሙ ስራዎች፣ ያልተፈጸሙ ስራዎች፣ የቀን ማስታወሻ፣ የቀን ገቢ/ወጪ/ቁጠባ ማስገቢያ እና የቀን ሪፖርት ይኑረው። ቀድሞ የተገለጸው Monthly Tracker እና Daily Confirmation ተግባር በዚህ ክፍል ወይም በንዑስ ገጾቹ ውስጥ ይቀጥል፤ አትሰርዘው።
+
+### 7.2 GYM
+ቀድሞ የተገለጸውን የGYM ሙሉ ስርዓት አስቀጥል፦ weekly schedule፣ workout management፣ exercise management፣ ትክክለኛ 3 rounds፣ exercise/rest timer፣ completion tracking፣ workout history። Round 4 እንዳይፈጠር አረጋግጥ።
+
+### 7.3 Bank
+`Bank/` የተባለ ክፍል ጨምር። የባንክ መለያ ስም፣ የባንክ ስም፣ የተጠቃሚው የሚያስገባው የመለያ መለያ/መግለጫ፣ ቀሪ ሂሳብ እና የግብይት መዝገብ ማስተዳደር የሚችል አድርግ።
+- የባንክ ስም/መለያ መረጃ በተጠቃሚው ይገባ።
+- የባንክ ኦፊሴላዊ API ወይም ፈቃድ ያለው connector ካልተገናኘ ቀጥታ የባንክ ሂሳብ መዳረሻ እንዳለ አታስመስል።
+- PIN፣ password፣ OTP ወይም የሚስጥር መረጃ በግልጽ ጽሑፍ አታከማች።
+- የግብይት መረጃ በእጅ ማስገባት፣ ማስተካከል፣ መፈለግ፣ ማጣራት እና export ይደገፍ።
+- የቁጠባ ክፍል ጋር የሚያገናኝ ከሆነ የተደጋገመ ግብይት እንዳይቆጠር unique transaction ID ተጠቀም።
+
+### 7.4 EMail
+`EMail/` ክፍል ጨምር። በነባር የAndroid email intent ወይም በተገናኘ የኢሜይል connector የሚደገፉ ተግባራትን ተጠቀም።
+- የኢሜይል መተግበሪያ መክፈት፣ ኢሜይል መጻፍ/ማጋራት፣ አድራሻና ርዕስ ማስገባት።
+- የInbox ፍለጋ/ንባብ/መላክ የሚፈለግ ከሆነ ተገቢው የኢሜይል connector እና የተጠቃሚው ፈቃድ ያስፈልጋል።
+- የኢሜይል password በYT database ውስጥ አታስቀምጥ።
+- ከconnector ወይም mail app ጋር ካልተገናኘ የማይሰራ የInbox mockup አትፍጠር።
+
+### 7.5 ቁጠባ — የወር መሠረት Alarm እና Confirmation
+ቀድሞ የተገለጸው የቁጠባ ስርዓት ሙሉ ተግባር ይቀጥል። በተጨማሪ ተጠቃሚው በቁጠባ ሰንጠረዡ ውስጥ ያስቀመጠውን የወር ቀንና ሰዓት ተከትሎ የሚሰራ የወርሃዊ alarm አድርግ።
+
+የስራ ፍሰት፦
+1. በቁጠባ ሰንጠረዥ ውስጥ የተመዘገበውን የቁጠባ ቀን፣ ሰዓት፣ መጠን እና ወር አንብብ።
+2. የተመረጠው ቀን/ሰዓት ሲደርስ Android notification/alarm አሳይ።
+3. ተጠቃሚው “በዚህ ቀን ቁጠባ አድርገሃል?” የሚል የማረጋገጫ ጥያቄ ይቀበል።
+4. `Yes/አዎ` ሲጫን የዚያን ወር ቁጠባ እንደተፈጸመ በዳታቤዝ ውስጥ አስቀምጥ፣ የconfirmation timestamp እና የtransaction reference አስቀምጥ፣ ከዚያ ለቀጣዩ ወር የሚመጣውን alarm አዘጋጅ።
+5. `No/አልተፈጸመም` ሲመርጥ የቁጠባውን ሁኔታ missed/pending አድርግ፤ ተጠቃሚው እንዲያስተካክል ወይም እንደገና ማስታወሻ እንዲያዘጋጅ አማራጭ ስጥ።
+6. አንድ ወር ሁለት ጊዜ እንዳይቆጠር unique `(scheduleId, year, month)` ወይም ተመሳሳይ የdeduplication key ተጠቀም።
+7. `Yes` ከተመረጠ በኋላ ብቻ ለቀጣዩ ወር alarm እንዲሄድ ተጠይቋል፤ በተጠቃሚው ማረጋገጫ ሳይኖር በድብቅ አትዝለል።
+8. የተጠቃሚው የተወሰነ ቀን በሚቀጥለው ወር ከሌለ (ምሳሌ 31) በተጠቃሚው የተመረጠ የmonth-end rule ወይም ግልጽ የfallback ህግ ተጠቀም፤ በድብቅ አትቀይር።
+9. የኢትዮጵያ ቀን እና Gregorian ቀን ማሳያ ከGlobal Date Service ጋር ይጣጣም።
+10. Android notification permission፣ exact alarm permission ወይም ሌላ የOS ፈቃድ ሲያስፈልግ ተጠቃሚውን ጠይቅ፤ ፈቃድ ካልተሰጠ ግልጽ ማስጠንቀቂያ አሳይ።
+11. Device reboot፣ timezone/date change፣ app restart እና Android background restrictions ሲኖሩ alarm እንደገና እንዲዘጋጅ አድርግ።
+12. Alarm በAndroid system በትክክል እስካልተመዘገበ ድረስ “ተዘጋጅቷል” ብለህ አትናገር።
+13. በወርሃዊ ቁጠባ ሪፖርት ውስጥ completed/pending/missed ሁኔታዎችን አሳይ።
+
+### 7.6 ኮከብ
+ቀድሞ በተገለጸው Astrology System መሠረት ይቀጥል። የልደት ቀን፣ zodiac sign፣ የግል መግለጫዎች፣ relationships፣ career፣ financial reflection፣ daily/monthly/yearly horoscope ይኑሩ። ኮከብ ቆጠራ እንደ ባህላዊ መዝናኛ/ራስን ማሰብ እንጂ እንደ ሳይንሳዊ እርግጠኝነት አታቅርብ።
+
+### 7.7 ምግብ
+በ`ምግብ/` ስር ሶስት ንዑስ ክፍሎችን ጠብቅ፦
+- `የምግብ አሰራር/` — የቀድሞው ሙሉ Ethiopian Cooking & Recipe Management።
+- `asbeza/` — የገበያ/የምግብ ግዢ ዝርዝር፣ የሚገዙ ነገሮች፣ መጠን፣ ዋጋ፣ የግዢ ሁኔታ እና የግዢ ታሪክ።
+- `food/` — የምግብ እቃዎች/ምግብ መዝገብ፣ ምድብ፣ ምስል፣ ስም፣ መግለጫ እና የሚያስፈልጉ የተጠቃሚ መረጃዎች።
+
+የእነዚህን ይዘት በተጠቃሚው ማስገባት/ማስተካከል/መሰረዝ ይቻል። ከRecipe Shopping List ጋር የሚገናኝ ከሆነ duplicate እንዳይፈጠር።
+
+### 7.8 የሚገዙ
+በ`Yibe/የሚገዙ/` ስር፦
+- `ፈርኒቸር/`
+- `የቤት እቃ/`
+- `የሚገዙ ልብሶች/`
+
+ለእያንዳንዱ የግዢ ንጥል ስም፣ ምድብ፣ መግለጫ፣ መጠን፣ የታቀደ ዋጋ፣ ትክክለኛ የተገዛበት ዋጋ፣ የግዢ ቀን፣ ምስል/ማስታወሻ እና የግዢ ሁኔታ (To Buy/Purchased) ይኑሩ።
+- ንጥል መጨመር፣ edit፣ delete፣ search፣ filter፣ sort እና history።
+- የታቀደ ወጪ እና ትክክለኛ ወጪ በተለይ ይታዩ።
+- በምስል የሚገቡ ንጥሎች በተጠቃሚው የተጫኑ ፋይሎች ወይም ፈቃድ ባለው image picker ብቻ ይሁኑ።
+
+---
+
+## 8. YT / YouTube — ባዶ ንዑስ ክፍሎች
+
+በYT ዋና ደረጃ `YouTube/` የሚል ክፍል ጨምር። በውስጡ፦
+- `record/`
+- `video edit/`
+
+ለጊዜው ሁለቱም ባዶ ይቆዩ። የሚታይ ባዶ ገጽ ወይም “በኋላ ይጨመራል” የሚል አጭር ማሳያ ብቻ አድርግ። የተጠየቀው የወደፊት ባህሪ እስኪገለጽ ድረስ የrecording ወይም video editor ሲስተም በራስህ አትፍጠር።
+
+---
+
+## 9. የቁጠባ፣ የወርሃዊ መከታተያና GYM የቀድሞ ዝርዝር ባህሪያት
+
+የቀድሞው የYIBE master specification ውስጥ ያሉትን የቁጠባ ዳሽቦርድ፣ 12-month table፣ initial editable reference values፣ income/expense/savings records፣ annual calculations፣ PDF/CSV reports፣ Astrology profile/content/horoscope፣ Ethiopian recipes፣ recipe timers፣ cooking mode፣ serving size calculator፣ YouTube tutorial links፣ monthly calendar፣ daily tasks፣ daily savings፣ confirmation፣ reminders፣ monthly goals፣ እና GYM three-round workflow በሙሉ አስቀጥል።
+
+የቀድሞው የቁጠባ ሰንጠረዥ የመጀመሪያ editable reference values፦
+- Monthly Income: 8,400
+- Monthly Savings: 3,600
+- Additional Allocation: 300
+- Expense Allocation: 3,000
+- Other Allocation: 1,000
+- Remaining Amount: 1,500
+- Annual Income: 100,800
+- Annual Savings: 43,200
+- Annual Additional Allocation: 3,600
+- Annual Expense Allocation: 36,000
+- Annual Other Allocation: 12,000
+- Annual Remaining Amount: 30,000
+
+እነዚህ የመጀመሪያ ማስጀመሪያ እሴቶች ብቻ ናቸው፤ editable ይሁኑ። ቀድሞ በdatabase ውስጥ ያለ የተጠቃሚ ዳታ ካለ እነዚህን በግድ አትጫንበት።
+
+GYM የሳምንት ቀናት፣ የሰዓት መዋቅር፣ ሶስት rounds እና የexercise ቁጥር ከቀድሞው master specification ጋር ይጣጣሙ። የተጠቃሚው የአሁኑን schedule አትተካ፤ በነባር መረጃ ላይ ተጨማሪ አማራጭ ብቻ አድርግ።
+
+---
+
+## 10. GLOBAL DATABASE, BACKUP & DATA INTEGRITY
+
+ነባሩን database architecture ተመርምር፤ ከዚያ በኋላ አስፈላጊ የሆኑ entities/tables ጨምር። ከቀድሞው master specification የተጠቀሱትን entities አትቀንስ፦
+UserProfile፣ SavingsRecords፣ MonthlyFinancialSummary፣ AnnualFinancialSummary፣ ZodiacProfile፣ HoroscopeContent፣ RecipeCategories፣ Recipes፣ RecipeIngredients፣ RecipeSteps፣ RecipeTimers፣ RecipeVideos፣ FavoriteRecipes፣ CookingHistory፣ MonthlyCalendar፣ DailyTasks፣ DailySavings፣ MonthlyGoals፣ DailyConfirmation፣ ReminderSettings፣ NotificationHistory፣ WorkoutSchedule፣ WorkoutDay፣ Workout፣ Exercise፣ WorkoutRound፣ WorkoutHistory።
+
+በተጨማሪ አስፈላጊ ከሆኑ አዲስ entities፦
+- BuildingEstimate፣ EstimateWorkItem፣ EstimateMetadata።
+- FormDocument፣ PdfAnnotation፣ PdfEditHistory።
+- ZoneClassification፣ LeaseYearRecord፣ SurveyServiceRecord።
+- CalculatorHistory።
+- BankAccountRecord፣ BankTransactionRecord።
+- EmailDraftMetadata (የኢሜይል password/secret አይደለም)።
+- ShoppingCategory፣ ShoppingItem፣ ShoppingHistory።
+- FoodItem፣ FoodCategory (Recipe entity ካለ ከእሱ ጋር አትደግም)።
+- SavingsAlarmSchedule፣ SavingsConfirmation።
+- GlobalSearchIndex ወይም የsearch የሚያስፈልገው ተመጣጣኝ index።
+
+መስፈርቶች፦
+1. ልዩ ID፣ foreign key፣ index እና referential integrity ይኑር።
+2. በሁለት ጊዜ የሚቆጠር transaction/confirmation እንዳይኖር deduplication አድርግ።
+3. Save/edit/delete በtransaction ይከናወኑ።
+4. Database migration ከነባር user data ጋር backward compatible ይሁን።
+5. App restart በኋላ ዳታ አይጥፋ።
+6. Backup/restore ይኑር፤ restore ከመደረጉ በፊት ማረጋገጫና backup አቅርብ።
+7. የግል ዳታ በlocal storage ውስጥ በተገቢ ደህንነት ይጠበቅ።
+8. የተሳሳተ ማስቀመጥ ሲከሰት ለተጠቃሚው ግልጽ error አሳይ፤ በድብቅ አትውጣ።
+
+---
+
+## 11. DESIGN & NAVIGATION REQUIREMENTS
+
+- የነባሩን YT theme፣ logo፣ colors፣ typography እና layout ጠብቅ።
+- አዲስ ክፍሎች ከነባሩ design system ጋር ይጣጣሙ።
+- Amharic እና English text በትክክል ይታዩ።
+- የክፍሎች ምልክቶች ግልጽና ተመጣጣኝ ይሁኑ።
+- በስልክ ላይ ቀላል navigation፣ በትልቅ ስክሪን ላይ ተገቢ responsive layout።
+- Search bar በYT main page ላይ የሚታይና የሚሰራ ይሁን።
+- Global time/date በYT main page ላይ ይታይ።
+- ክፍሎችን በየራሳቸው አደራጅ፤ በአንድ ገጽ ላይ ሁሉን በመጨናነቅ አታሳይ።
+- Loading፣ empty፣ error፣ success እና permission states እያንዳንዱ ይኑራቸው።
+
+---
+
+## 12. ANDROID PERMISSIONS, NOTIFICATIONS & SYSTEM INTEGRATION
+
+- Android version እና project configuration መጀመሪያ ፈትሽ።
+- አስፈላጊ ፈቃዶችን ብቻ ጠይቅ።
+- Notification፣ exact alarm፣ file picker/storage access፣ camera/microphone (በእውነት ከተፈለገ ብቻ) ፈቃዶችን በተገቢ ጊዜ ጠይቅ።
+- ፈቃድ ካልተሰጠ አፕሊኬሽኑ እንዳይበላሽ አድርግ፤ ምን እንደማይሰራ አብራራ።
+- Reboot በኋላ alarms እንደገና ይመዝገቡ።
+- Battery optimization/background restrictions የሚያመጡትን ገደብ በግልጽ አሳይ።
+- የስልኩን time zone እና system time በትክክል ተከተል።
+
+---
+
+## 13. TESTING & ACCEPTANCE CRITERIA
+
+ማንኛውንም ክፍል እንደተጠናቀቀ ከመግለጽ በፊት በእውነት ፈትሽ።
+
+### 13.1 Navigation
+- ከYT main ወደ Survey፣ Yibe እና YouTube መግባት/መመለስ።
+- እያንዳንዱ ንዑስ ክፍል በትክክለኛው parent ስር መከፈቱ።
+- የቀድሞ routes እንዳልተሰበሩ ማረጋገጥ።
+
+### 13.2 Global Date/Time
+- ሰዓት ከAndroid system ጋር መዛመዱ።
+- Gregorian ↔ Ethiopian date conversion።
+- ጳጉሜን፣ የዓመት መቀየሪያ፣ leap year እና timezone change።
+- በሁሉም ንዑስ ክፍሎች ተመሳሳይ ትክክለኛ ቀን መታየቱ።
+
+### 13.3 Global Search
+- በAmharic ፍለጋ።
+- በEnglish ፍለጋ።
+- በክፍል ስም፣ በሰነድ ርዕስ እና በይዘት ፍለጋ።
+- ውጤት ሲጫን ወደ ትክክለኛው መድረሻ መሄዱ።
+- የተሰረዘ መረጃ ከsearch index መወገዱ።
+
+### 13.4 Building Estimate
+- 3 የA ባዶ ረድፎች እና 9 የB ባዶ ረድፎች መጀመሪያ መታየታቸው።
+- ረድፍ መጨመር/ማስወገድ።
+- Subtotals፣ building total፣ land value፣ total with land እና percentage ትክክል መሆናቸው።
+- Decimal፣ empty row፣ invalid value እና large amount handling።
+- Save/edit/reopen/search/delete።
+- PDF/Excel/Print ውጤቶች ከUI ጋር መዛመዳቸው።
+
+### 13.5 PDF Forms
+- PDF import፣ sort፣ search፣ open፣ zoom፣ annotation፣ save as።
+- Text-based PDF እና scanned PDF በተለያየ ሁኔታ መያዛቸው።
+- የመጀመሪያው ፋይል እንዳልተበላሸ።
+
+### 13.6 Scientific Calculator
+- መደበኛ ስሌት፣ brackets፣ precedence፣ decimal፣ percentage።
+- sin/cos/tan፣ log/ln፣ powers፣ roots፣ factorial።
+- Degree/Radian፣ divide by zero፣ invalid expression።
+- History save/reopen።
+
+### 13.7 Savings Alarm
+- በተመዘገበው ቀን/ሰዓት alarm መድረሱ።
+- Yes ሲጫን የወሩ ቁጠባ አንድ ጊዜ መመዝገቡ።
+- Yes በኋላ ቀጣይ ወር alarm መዘጋጀቱ።
+- No ሲሆን pending/missed መቆየቱ።
+- Restart/reboot/timezone/permission handling።
+- Duplicate monthly confirmation አለመኖሩ።
+
+### 13.8 Yibe, Food, Shopping, Bank, Email
+- እያንዳንዱ ክፍል create/edit/delete/search/save/reopen መስራቱ።
+- Recipe timer፣ cooking mode፣ serving calculator እና favorite።
+- Shopping item status፣ price calculation እና history።
+- Bank/Email የማይገናኙ አገልግሎቶችን እንደተገናኙ አለማሳየቱ።
+
+### 13.9 Build & Regression
+- Gradle sync ያለ error።
+- Kotlin compilation ያለ error።
+- KSP/Room generation ያለ error።
+- App install እና launch።
+- Runtime crash አለመኖሩ።
+- Database migration ሙከራ።
+- የቀድሞ ክፍሎች regression test።
+- የተጠቃሚ ዳታ አለመጥፋቱ።
+
+---
+
+## 14. IMPLEMENTATION WORKFLOW — የሚከተለውን ቅደም ተከተል ተከተል
+
+1. የነባሩን project ሙሉ የfolder/file structure መርምር።
+2. የnavigation፣ database፣ Gradle dependencies፣ theme፣ screens፣ repositories፣ services እና existing features ዝርዝር አውጣ።
+3. የነባሩን የሚሰሩ ባህሪያት መሠረታዊ ሙከራ አድርግ።
+4. የሚጨመሩ ክፍሎችን ከነባር ክፍሎች ጋር አጣጥም።
+5. የdatabase migration አዘጋጅ፤ የነባር ዳታ ደህንነት አረጋግጥ።
+6. Global date/time እና search service አዘጋጅ።
+7. Survey ክፍሎችን በቅደም ተከተል አስፋፋ።
+8. Yibe ክፍሎችን በቅደም ተከተል አስፋፋ።
+9. Savings alarm፣ notification እና system integration አዘጋጅ።
+10. YouTube ባዶ subpages ጨምር።
+11. ሁሉንም navigation አገናኝ።
+12. Unit tests፣ integration tests፣ UI tests እና regression tests አድርግ።
+13. Build errors እና runtime errors ሁሉንም አስተካክል።
+14. የተጠናቀቁ ባህሪያትን ብቻ በሪፖርት አቅርብ።
+
+አስፈላጊ፦ አንድ ባህሪ ለመጨመር ከባድ ከሆነ በዝምታ አትተወው፤ የተጎዳውን file/component፣ የስህተቱን ምክንያት እና የተወሰደውን መፍትሄ ግለጽ። በአንድ ጊዜ ሁሉንም በግድ ለመጨመር በመሞከር የሚሰራውን ክፍል አታበላሽ።
+
+---
+
+## 15. FINAL ACCEPTANCE & DELIVERY
+
+የመጨረሻ ውጤት አንድ የተዋሃደ YT Android Application መሆን አለበት። የሚከተሉት ሁሉ በአንድ አፕ ውስጥ ይኖሩ፦
+- ነባሩ የYT ተግባር ሁሉ።
+- Survey: draw plan፣ የቤት ዝርዝር ግምት፣ የቀጠና ምደባ፣ ቀጠና የሊዝ አመት፣ ቅፅ፣ የከተማ መሬት አስተዳደር አገልግሎት፣ scientific Calculator።
+- Yibe: የቀን ውሎ፣ GYM፣ Bank፣ EMail፣ ቁጠባ፣ ኮከብ፣ ምግብ (የምግብ አሰራር/asbeza/food)፣ የሚገዙ (ፈርኒቸር/የቤት እቃ/የሚገዙ ልብሶች)።
+- YT main: global clock/date፣ Ethiopian/Gregorian date display፣ global search።
+- YouTube: record እና video edit ለጊዜው ባዶ።
+- የቀድሞው የYibe ዝርዝር ባህሪያት፣ monthly tracker፣ cooking system እና gym system ሳይቀነሱ መቀጠላቸው።
+
+የመጨረሻ ማረጋገጫ፦ የነባሩን project ሳይሰርዝ አሻሽል። የተጠየቁትን ክፍሎች በትክክለኛው ROOT ስር አስገባ። እያንዳንዱ ባህሪ በእውነት መስራቱን ፈትሽ።
+
+======================================================================
+# APPENDIX A — PREVIOUS DRAWPLAN SITE SPECIFICATION (PRESERVE IN FULL)
+======================================================================
+
+
+
+# DRAWPLAN – SITE PROFESSIONAL LINE DRAWING WORKSPACE
+ 
+## COMPLETE UI AND DRAWING ENGINE UPGRADE
+ 
+### MAIN INSTRUCTION
+ 
+Use the attached reference image as the visual design target.
+ 
+Upgrade the EXISTING SITE module of DrawPlan.
+ 
+IMPORTANT: The module name must remain SITE. Do not rename it to 2D Plan. Do not create a duplicate drawing module. Do not rebuild the entire application from scratch.
+ 
+The objective is to create a professional architectural LINE DRAWING workspace with a very large, comfortable, smooth drawing canvas.
+ 
+==================================================
+ 
+1. LARGE DRAWING CANVAS ==================================================
+
+ 
+- Make the drawing canvas occupy the maximum available screen space.
+- Target approximately 85–90% of the working area.
+- Place the tools panel vertically on the RIGHT EDGE.
+- Keep the canvas clean and spacious.
+- Support full-screen drawing mode.
+- Add smooth zoom in/out.
+- Add free canvas movement and panning.
+- Add Fit Plan and Reset View.
+- Maintain accurate dimensions at every zoom level.
+- Support mobile phones and tablets.
+
+ 
+# ================================================== 2. LINE DRAWING ONLY
+ 
+The SITE canvas must contain architectural linework only.
+ 
+Allowed:
+ 
+- Exterior walls.
+- Interior partition walls.
+- Wall connections.
+- Door openings.
+- Door swing arcs.
+- Window openings.
+- Site boundary lines.
+- Dimension lines.
+- Measurement labels.
+- Grid and reference lines.
+
+ 
+STRICTLY PROHIBITED:
+ 
+- Beds.
+- Sofas.
+- Tables.
+- Chairs.
+- Furniture.
+- Plants.
+- Cars.
+- Kitchen equipment.
+- Decorations.
+- Automatic room furnishing.
+- Unrequested 3D objects.
+
+ 
+Never automatically add furniture or decorative objects.
+ 
+Keep the drawing clean, technical, minimal, and professional.
+ 
+# ================================================== 3. RIGHT-SIDE VERTICAL TOOLBAR
+ 
+Create a compact vertical toolbar on the right side.
+ 
+Include:
+ 
+1. Select
+2. Hand Draw
+3. Wall
+4. Door
+5. Window
+6. Eraser
+7. Move
+8. Measure
+9. Auto Corner
+10. Auto Door
+11. Snap to Grid
+12. Zoom
+13. Settings
+
+ 
+Use clear icons and active tool indicators.
+ 
+Allow the toolbar to collapse to provide more drawing space.
+ 
+# ================================================== 4. SMOOTH LINE DRAWING ENGINE
+ 
+Improve the existing drawing engine.
+ 
+Requirements:
+ 
+- Smooth continuous line drawing.
+- Stable touch input.
+- Reduce unwanted hand shaking.
+- Prevent duplicated lines.
+- Accurate pointer coordinates.
+- Natural drawing movement.
+- Fast rendering.
+- No unnecessary drawing interruptions.
+- Smooth zoom and pan.
+- Maintain accurate line thickness.
+- Support long continuous wall drawings.
+
+ 
+Do not sacrifice drawing accuracy for smoothness.
+ 
+# ================================================== 5. AUTO CORNER CONNECTION
+ 
+Implement a real Auto Corner system.
+ 
+When drawing walls:
+ 
+- Detect nearby wall endpoints.
+- Automatically connect valid endpoints.
+- Create accurate 90-degree corners.
+- Connect intersecting walls.
+- Close small gaps.
+- Prevent unwanted overlapping walls.
+- Maintain wall thickness.
+- Preserve original dimensions.
+- Avoid connecting unrelated walls.
+
+ 
+Auto Corner must operate during drawing in real time.
+ 
+Provide ON/OFF control.
+ 
+# ================================================== 6. INTELLIGENT AUTO DOOR INSERTION
+ 
+This is one of the most important functions.
+ 
+The door must be inserted directly INTO an existing wall.
+ 
+Workflow:
+ 
+1. Activate Door or Auto Door.
+2. Touch or move over an existing wall.
+3. Detect the selected wall segment.
+4. Display an insertion preview.
+5. Select the insertion position.
+6. Create the door opening.
+7. Split the wall into two connected segments.
+8. Insert the door frame.
+9. Display the door leaf.
+10. Display the opening swing arc.
+
+ 
+Additional functions:
+ 
+- Adjustable door width.
+- Adjustable door position.
+- Reverse swing direction.
+- Left/right opening.
+- Accurate wall alignment.
+
+ 
+IMPORTANT:
+ 
+Never place a floating door beside a wall.
+ 
+Never leave the original wall running through the door opening.
+ 
+The door must be structurally connected to the wall geometry.
+ 
+# ================================================== 7. WINDOW INSERTION
+ 
+Implement intelligent window insertion.
+ 
+- Detect the selected wall.
+- Insert the window directly into it.
+- Create a wall opening.
+- Align the window frame.
+- Preserve wall thickness.
+- Allow width and position adjustment.
+
+ 
+# ================================================== 8. DRAWING SETTINGS
+ 
+Provide the following adjustable settings:
+ 
+Grid:
+ 
+- 0.10 m
+- 0.25 m
+- 0.50 m
+- 1.00 m
+
+ 
+Other settings:
+ 
+- Wall Thickness.
+- Door Width.
+- Window Width.
+- Auto Corner ON/OFF.
+- Auto Door ON/OFF.
+- Snap to Grid ON/OFF.
+- Snap to Wall ON/OFF.
+- Drawing Precision.
+
+ 
+# ================================================== 9. MEASUREMENTS AND STATUS BAR
+ 
+Add a clean bottom information bar.
+ 
+Display:
+ 
+- Total Wall Length.
+- Total Drawing Area.
+- Current Position.
+- Grid Spacing.
+- Drawing Scale.
+- Wall Thickness.
+- Current Tool.
+- Drawing Status.
+
+ 
+All measurements must update automatically when the drawing changes.
+ 
+# ================================================== 10. UI DESIGN
+ 
+Follow the attached reference image.
+ 
+Design direction:
+ 
+- Clean architectural CAD appearance.
+- White drawing canvas.
+- Light grid background.
+- Black wall lines.
+- Blue measurement indicators.
+- Dark navy navigation header.
+- Blue and white toolbar.
+- Compact controls.
+- Minimal unnecessary decoration.
+
+ 
+Do not make the interface crowded.
+ 
+# ================================================== 11. PRESERVE EXISTING FEATURES
+ 
+Preserve all existing functionality:
+ 
+- SITE.
+- 3D View.
+- Land Survey.
+- Libraries.
+- Save.
+- Export.
+- Undo.
+- Redo.
+- Grid.
+- Measurements.
+- Scale.
+- Existing plans.
+- Existing project data.
+
+ 
+Do not break existing navigation or connections between modules.
+ 
+# ================================================== 12. REAL FUNCTIONAL IMPLEMENTATION
+ 
+Do not create only a visual mockup.
+ 
+Inspect the existing source code and identify the actual SITE drawing engine.
+ 
+Modify the existing drawing engine.
+ 
+Avoid duplicate components and duplicate drawing logic.
+ 
+Ensure that Auto Corner, Auto Door, Wall, Door, Window, Measure, Zoom, and Eraser are genuinely functional.
+ 
+# ================================================== 13. FINAL TESTING
+ 
+Test the following:
+ 
+- Draw continuous wall lines.
+- Connect wall corners automatically.
+- Insert doors into existing walls.
+- Insert windows into existing walls.
+- Change door swing direction.
+- Change wall thickness.
+- Zoom and pan.
+- Undo and redo.
+- Save and reopen.
+- Export.
+- Verify compatibility with 3D View.
+- Verify compatibility with Land Survey.
+
+ 
+Fix all errors before declaring completion.
+ 
+FINAL GOAL:
+ 
+Transform the existing DrawPlan SITE module into a spacious, smooth, accurate, professional architectural LINE DRAWING WORKSPACE.
+ 
+LARGE CANVAS. RIGHT-SIDE TOOLS. SMOOTH DRAWING. AUTO CORNER. INTELLIGENT AUTO DOOR. LINE DRAWING ONLY.
+ 
+Use the attached reference image as the design guide, not as a replacement for the actual working application
+
+.
+
+
+======================================================================
+# APPENDIX B — PREVIOUS YIBE MASTER SPECIFICATION (PRESERVE IN FULL)
+======================================================================
+
+The following previous Yibe specification remains binding in full. Its detailed feature requirements, sample values, recipes, timers, reports, data entities, backup rules, and testing steps must not be omitted merely because the navigation tree has been updated above.
+
+# YIBE APP – COMPLETE MASTER SYSTEM UPGRADE PROMPT
+ 
+## FULL APPLICATION EXPANSION, INTEGRATION &amp; FUNCTIONAL DEVELOPMENT
+ 
+### MAIN PROJECT OBJECTIVE
+ 
+Upgrade the existing Yibe application by adding new sections, expanding existing systems, and integrating all functionality into one complete Android application.
+ 
+IMPORTANT RULES:
+ 
+1. Do not rebuild the existing application from scratch.
+2. Do not delete any existing feature, screen, database, or functionality.
+3. Preserve the existing project structure and application identity.
+4. Inspect the existing project before making modifications.
+5. Reuse existing components whenever possible.
+6. Implement real functionality, not just UI designs.
+7. Make every new section save and retrieve its own data.
+8. Keep all sections integrated into the existing navigation.
+9. Maintain Android compatibility.
+10. Do not replace existing user data.
+
+ 
+***
+ 
+# PART 1 – COMPLETE YIBE NAVIGATION STRUCTURE
+ 
+Expand the existing Yibe section as follows:
+ 
+YIBE APP │ ├── EXISTING APPLICATION SECTIONS │ ├── YIBE │   │ │   ├── 1. ቁጠባ (Savings Management) │   │   ├── Dashboard │   │   ├── Monthly Savings │   │   ├── Income │   │   ├── Expenses │   │   ├── Savings History │   │   └── Annual Summary │   │ │   ├── 2. ኮከብ (Astrology) │   │   ├── Personal Profile │   │   ├── Zodiac Signs │   │   ├── Personality │   │   ├── Relationships │   │   ├── Career │   │   ├── Financial Outlook │   │   ├── Daily Horoscope │   │   ├── Monthly Horoscope │   │   └── 2027 Horoscope │   │ │   ├── 3. ምግብ አሰራር (Cooking Recipes) │   │   ├── Ethiopian Food Categories │   │   ├── Recipe List │   │   ├── Recipe Details │   │   ├── Ingredients │   │   ├── Step-by-Step Cooking │   │   ├── Cooking Timers │   │   ├── YouTube Tutorials │   │   ├── Favorite Recipes │   │   └── Cooking History │   │ │   └── 4. ወርሃዊ መከታተያ (Monthly Tracker) │       ├── Monthly Calendar │       ├── Daily Tasks │       ├── Daily Savings Target │       ├── Monthly Goals │       ├── Daily Confirmation │       ├── Alarm &amp; Reminders │       ├── Progress Tracking │       └── Monthly Report │ └── GYM ├── Weekly Schedule ├── Workout Management ├── Exercise Management ├── Round Management ├── Exercise Timer ├── Rest Timer └── Workout History
+ 
+All sections must be independent but integrated into one application.
+ 
+***
+ 
+# PART 2 – ቁጠባ (SAVINGS MANAGEMENT)
+ 
+REFERENCE: Supplied ቁጠባ.pdf
+ 
+Build a complete monthly and annual savings management system.
+ 
+## 2.1 Dashboard
+ 
+Display:
+ 
+- Total Income
+- Total Expenses
+- Total Savings
+- Remaining Balance
+- Annual Income
+- Annual Expenses
+- Annual Savings
+- Savings Progress
+
+ 
+## 2.2 Monthly Table
+ 
+Create a 12-month table following the supplied PDF.
+ 
+Use the PDF's original monthly columns and initial reference values:
+ 
+- Income: 8,400
+- Savings: 3,600
+- Additional Allocation: 300
+- Expense Allocation: 3,000
+- Other Allocation: 1,000
+- Remaining Amount: 1,500
+
+ 
+Reference annual values:
+ 
+- Income: 100,800
+- Savings: 43,200
+- Additional Allocation: 3,600
+- Expense Allocation: 36,000
+- Other Allocation: 12,000
+- Remaining Amount: 30,000
+
+ 
+These must be editable starting values.
+ 
+## 2.3 Financial Operations
+ 
+Implement:
+ 
+- Add Income
+- Add Expense
+- Add Savings
+- Edit Record
+- Delete Record
+- Select Month
+- Select Year
+- Add Description
+- Set Savings Target
+- View Financial History
+
+ 
+## 2.4 Automatic Calculations
+ 
+Income Total = Sum of Income Records.
+ 
+Expense Total = Sum of Expense Records.
+ 
+Savings Total = Sum of Savings Records.
+ 
+Remaining Balance = Income - Expenses - Savings - Other Allocations.
+ 
+Annual Summary = Sum of all monthly records.
+ 
+Savings Progress = Actual Savings / Target × 100.
+ 
+Make calculations update automatically.
+ 
+## 2.5 Financial Reports
+ 
+Create monthly and annual charts, transaction history, and PDF/CSV export.
+ 
+All data must persist after closing and reopening the application.
+ 
+***
+ 
+# PART 3 – ኮከብ (ASTROLOGY SYSTEM)
+ 
+REFERENCE: Supplied ኮከብ.pdf (11 pages).
+ 
+Create a complete personal astrology section based on the supplied document.
+ 
+## 3.1 Personal Profile
+ 
+Include:
+ 
+- Full Name
+- Date of Birth
+- Zodiac Sign
+- Zodiac Symbol
+- Element
+- Ruling Planet
+
+ 
+Automatically determine the zodiac sign from the birth date.
+ 
+Use Pisces (♓) as an example from the PDF, not as a fixed sign for all users.
+ 
+## 3.2 Astrology Content
+ 
+Include:
+ 
+- Personality Characteristics
+- Strengths
+- Weaknesses
+- Intellectual and Intuitive Mind
+- Emotional Characteristics
+- Relationships
+- Compatibility
+- Personal Development
+
+ 
+## 3.3 Career &amp; Business
+ 
+Include the career categories from the PDF:
+ 
+1. Entrepreneurship
+2. E-Commerce
+3. Digital Freelancing &amp; Content Creation
+4. Technology &amp; Software
+5. Agribusiness &amp; Production
+6. Real Estate &amp; Property
+7. Retail &amp; Wholesale Trade
+8. Creative Arts &amp; Design
+
+ 
+## 3.4 Financial Guidance
+ 
+Include:
+ 
+- Financial Habits
+- Savings Discipline
+- Spending Awareness
+- Impulse Buying Awareness
+- Financial Planning
+- Personal Financial Goals
+
+ 
+Keep this separate from actual savings calculations.
+ 
+## 3.5 Horoscope
+ 
+Create:
+ 
+- Daily Horoscope
+- Monthly Horoscope
+- Yearly Horoscope 2027
+
+ 
+Follow the supplied PDF's content structure.
+ 
+Organize the information by zodiac sign.
+ 
+Astrology must be presented as traditional entertainment and personal reflection, not scientific certainty.
+ 
+## 3.6 Design
+ 
+Use the PDF's elegant dark background, gold borders, cream-colored cards, and organized content layout.
+ 
+***
+ 
+# PART 4 – ምግብ አሰራር (ETHIOPIAN COOKING SYSTEM)
+ 
+## MAIN OBJECTIVE
+ 
+Create a complete Ethiopian traditional food recipe library inside the Yibe section.
+ 
+The system must display Ethiopian foods in organized categories.
+ 
+For every food, provide a complete cooking guide with:
+ 
+1. Food Image
+2. Food Name
+3. Ingredients
+4. Ingredient Quantities
+5. Preparation Time
+6. Cooking Time
+7. Number of Servings
+8. Step-by-Step Instructions
+9. Individual Step Timer
+10. Cooking Completion Status
+11. YouTube Tutorial
+12. Favorite Option
+
+ 
+Do not make this a static recipe gallery. Every recipe must have an interactive cooking mode.
+ 
+## 4.1 Ethiopian Food Categories
+ 
+Create the following categories:
+ 
+### A. የጾም ምግቦች (Fasting Foods)
+ 
+- ምስር ወጥ
+- ሽሮ ወጥ
+- ክክ ወጥ
+- አተር ወጥ
+- ጎመን
+- ቆስጣ
+- አትክልት አልጫ
+- ድንች ወጥ
+- ፓስታ በአትክልት
+- ፉል
+- በያይነት
+
+ 
+### B. የስጋ ምግቦች (Meat Dishes)
+ 
+- ዶሮ ወጥ
+- ቁርጥ
+- ጥብስ
+- ክትፎ
+- ስጋ ወጥ
+- አሳ ጥብስ
+- ምንቸት
+- እርጥብ ጥብስ
+
+ 
+### C. የባህላዊ ምግቦች
+ 
+- እንጀራ
+- ገንፎ
+- አንጮቴ
+- ቆሎ
+- ቂንጬ
+- ዳቦ
+- ፍርፍር
+- ጨጨብሳ
+- አምባሻ
+
+ 
+### D. ቀላል ምግቦች
+ 
+- ሳንድዊች
+- እንቁላል ፍርፍር
+- ፓስታ
+- ሩዝ
+- ድንች ጥብስ
+- ሰላጣ
+
+ 
+Allow additional food categories to be added later.
+ 
+## 4.2 Food Research &amp; Recipe Sources
+ 
+Research reliable Ethiopian cooking resources and cooking tutorials.
+ 
+Use:
+ 
+- Ethiopian cooking channels on YouTube.
+- Ethiopian food recipe websites.
+- Traditional cooking references.
+- Reliable culinary sources.
+
+ 
+For every recipe:
+ 
+- Verify the ingredients.
+- Verify the cooking sequence.
+- Verify approximate cooking durations.
+- Identify ingredient quantities.
+- Compare more than one source when necessary.
+- Write the instructions in clear Amharic.
+- Provide the original reference or tutorial link.
+- Do not invent a YouTube URL.
+- Do not copy entire articles or video transcripts.
+
+ 
+If a recipe has different traditional variations, show them as separate recipe versions.
+ 
+## 4.3 Recipe Detail Page
+ 
+When the user opens a food, show:
+ 
+FOOD IMAGE
+ 
+Food Name: ምስር ወጥ
+ 
+Information:
+ 
+- Preparation Time
+- Cooking Time
+- Serving Size
+- Difficulty Level
+- Ingredients
+
+ 
+INGREDIENTS EXAMPLE:
+ 
+- ምስር
+- ቀይ ሽንኩርት
+- ነጭ ሽንኩርት
+- ዝንጅብል
+- በርበሬ
+- ዘይት ወይም ቅቤ
+- ቲማቲም
+- ውሃ
+- ጨው
+
+ 
+Show the exact ingredient quantities based on the selected recipe and serving size.
+ 
+## 4.4 Step-by-Step Cooking Example: ምስር ወጥ
+ 
+Implement this example as an initial recipe.
+ 
+The following is a sample recipe workflow; quantities and timing should be configurable.
+ 
+### STEP 1 – ምስር ማጠብ
+ 
+- ምስሩን በውሃ ማጠብ።
+- የተበላሹ እቃዎችን ማስወገድ።
+- ውሃውን ማፍሰስ።
+
+ 
+Timer: 2 Minutes.
+ 
+### STEP 2 – ሽንኩርት ማዘጋጀት
+ 
+- ቀይ ሽንኩርትን መክተፍ።
+- በድስት ውስጥ ማስገባት።
+- በመካከለኛ ሙቀት እስኪለሰልስ ማብሰል።
+
+ 
+Timer: 10 Minutes.
+ 
+### STEP 3 – ዘይት ወይም ቅቤ መጨመር
+ 
+- ዘይት ወይም ቅቤ መጨመር።
+- ከሽንኩርቱ ጋር ማቀላቀል።
+
+ 
+Timer: 3 Minutes.
+ 
+### STEP 4 – ቅመሞች መጨመር
+ 
+- በርበሬ መጨመር።
+- ነጭ ሽንኩርት መጨመር።
+- ዝንጅብል መጨመር።
+- በደንብ ማቀላቀል።
+
+ 
+Timer: 4–6 Minutes.
+ 
+### STEP 5 – ቲማቲም መጨመር
+ 
+- የተከተፈ ቲማቲም መጨመር።
+- እስኪለሰልስ ማብሰል።
+
+ 
+Timer: 4 Minutes.
+ 
+### STEP 6 – ምስር መጨመር
+ 
+- የታጠበውን ምስር መጨመር።
+- ውሃ መጨመር።
+- ጨው መጨመር።
+- በደንብ ማቀላቀል።
+
+ 
+Timer: 5 Minutes for initial mixing and heating.
+ 
+### STEP 7 – ማብሰል
+ 
+- እሳቱን መቀነስ።
+- ምስሩ እስኪለሰልስ ማብሰል።
+- እንዳይጣበቅ አልፎ አልፎ ማቀላቀል።
+
+ 
+Timer: 20–30 Minutes, adjustable according to the recipe and lentil type.
+ 
+### STEP 8 – የመጨረሻ ማረጋገጫ
+ 
+- ጨው ማስተካከል።
+- የወጡን ውፍረት ማረጋገጥ።
+- ምስሩ መለስለሱን ማረጋገጥ።
+- ምግቡን ለማቅረብ ማዘጋጀት።
+
+ 
+Timer: 2 Minutes.
+ 
+The above steps are an example of the interactive cooking format. Use verified recipes for final ingredient quantities and durations.
+ 
+## 4.5 Individual Cooking Timer
+ 
+This is a critical feature.
+ 
+Every cooking step must have its own timer displayed beside the instruction.
+ 
+Example:
+ 
+
+|Cooking Step|Timer|
+|---|---|
+|ምስር ማጠብ|02:00|
+|ሽንኩርት ማብሰል|10:00|
+|ቅመም መጨመር|05:00|
+|ምስር ማብሰል|25:00|
+ 
+Implement:
+ 
+- Start Timer
+- Pause Timer
+- Resume Timer
+- Reset Timer
+- Next Step
+- Previous Step
+- Mark as Completed
+
+ 
+The timer must count down accurately.
+ 
+When a step timer finishes, show a notification and allow the user to continue.
+ 
+Do not automatically mark a cooking step complete without user confirmation.
+ 
+Allow manual timer adjustment for every step.
+ 
+## 4.6 Cooking Mode
+ 
+Create a dedicated full-screen cooking interface.
+ 
+Display:
+ 
+- Current food name.
+- Current step number.
+- Total number of steps.
+- Step instruction.
+- Current step image.
+- Countdown timer.
+- Progress bar.
+- Next Step button.
+- Previous Step button.
+- Complete Step button.
+
+ 
+Example:
+  
+ምስር ወጥ
+ 
+Step 4 of 8
+ 
+በርበሬ እና ቅመሞች መጨመር
+ 
+04:35
+ 
+&#91;PAUSE&#93; &#91;RESET&#93; &#91;NEXT&#93;
+ 
+Progress: 4/8
+ 
+At the end display:
+ 
+ምግቡ ተጠናቋል!
+ 
+## 4.7 Serving Size Calculator
+ 
+Allow users to choose:
+ 
+- 1 Person
+- 2 People
+- 3 People
+- 4 People
+- 5 People
+- 6 People
+- Custom Quantity
+
+ 
+Automatically calculate ingredient quantities according to the selected serving size.
+ 
+Do not automatically multiply cooking times by the number of servings.
+ 
+## 4.8 YouTube Tutorial Integration
+ 
+For every recipe:
+ 
+- Search for a relevant Ethiopian cooking tutorial.
+- Display the video title.
+- Display the channel name.
+- Display the video thumbnail when available.
+- Display an Open YouTube button.
+- Open the exact verified video URL.
+
+ 
+Prefer Amharic-language tutorials when available.
+ 
+If no suitable video is available, show a clear message instead of an invented video.
+ 
+The recipe instructions must remain available inside the app even without internet.
+ 
+## 4.9 Additional Recipe Features
+ 
+Include:
+ 
+- Favorite Recipe
+- Recipe Search
+- Food Category Filter
+- Cooking History
+- Ingredient Checklist
+- Shopping List
+- Recipe Notes
+- Serving Size Calculator
+- Recipe Rating
+- Recently Viewed Recipes
+
+ 
+Allow users to add their own recipes and edit existing ones.
+ 
+***
+ 
+# PART 5 – ወርሃዊ መከታተያ (MONTHLY TRACKER SYSTEM)
+ 
+## MAIN OBJECTIVE
+ 
+Create a complete monthly planning and tracking system.
+ 
+The purpose is to help the user organize daily activities, track daily savings, complete planned tasks, and monitor monthly progress.
+ 
+This section must have a monthly calendar and a separate daily detail page.
+ 
+## 5.1 Monthly Calendar
+ 
+Display the current month with all calendar dates.
+ 
+Each date must show its status:
+ 
+- Completed
+- Pending
+- Missed
+- Partially Completed
+- No Activity
+
+ 
+Allow the user to select any date and open its daily tracking page.
+ 
+Include previous month and next month navigation.
+ 
+## 5.2 Daily Tracking Page
+ 
+For every date, create:
+ 
+- Date
+- Daily Goals
+- Daily Tasks
+- Savings Target
+- Actual Savings
+- Completed Tasks
+- Daily Notes
+- Confirmation Status
+- Reminder Time
+
+ 
+Example:
+ 
+MONDAY – DAY 01
+ 
+Daily Tasks: &#91; &#93; Complete planned task 1 &#91; &#93; Complete planned task 2 &#91; &#93; Complete planned task 3
+ 
+Daily Savings: Target: 100 Actual: 100
+ 
+Daily Confirmation: &#91; &#93; I completed today's tasks. &#91; &#93; I recorded today's savings.
+ 
+Save Button.
+ 
+All items must be editable.
+ 
+## 5.3 Daily Savings Tracking
+ 
+Create a daily savings entry system.
+ 
+Allow the user to:
+ 
+1. Set a daily savings target.
+2. Enter the actual amount saved.
+3. Select the date.
+4. Add a savings description.
+5. Confirm the entry.
+6. View previous entries.
+
+ 
+Automatically calculate:
+ 
+Daily Savings Progress = Actual Savings / Daily Target × 100.
+ 
+Monthly Savings = Sum of all confirmed daily savings.
+ 
+Remaining Monthly Target = Monthly Target - Actual Monthly Savings.
+ 
+Integrate confirmed savings into the main ቁጠባ section without duplicating the same transaction.
+ 
+A savings entry must only be counted once.
+ 
+## 5.4 Daily Confirmation System
+ 
+At the end of each day, display a confirmation screen.
+ 
+Questions:
+ 
+- Did you complete today's tasks?
+- Did you enter today's savings?
+- Did you complete your daily goals?
+
+ 
+Provide:
+ 
+&#91;CONFIRM DAY&#93;
+ 
+&#91;EDIT DAILY RECORD&#93;
+ 
+&#91;SKIP CONFIRMATION&#93;
+ 
+Once confirmed, mark the date as completed.
+ 
+Allow corrections later with an updated record history.
+ 
+## 5.5 Alarm &amp; Reminder System
+ 
+Implement a real notification and reminder system.
+ 
+Allow users to configure:
+ 
+- Daily Reminder
+- Savings Reminder
+- Task Reminder
+- Daily Confirmation Reminder
+- Monthly Goal Reminder
+
+ 
+Settings:
+ 
+- Reminder Title
+- Reminder Message
+- Reminder Date
+- Reminder Time
+- Repeat Daily
+- Repeat Weekly
+- Repeat Monthly
+- Enable/Disable Alarm
+
+ 
+Example:
+ 
+Title: የዛሬ ቁጠባ
+ 
+Message: የዛሬን ቁጠባ መመዝገብህን አትርሳ።
+ 
+Time: 08:00 PM
+ 
+When the reminder time arrives, display a notification.
+ 
+Request Android notification permission where required.
+ 
+Handle notification scheduling, cancellation, time-zone changes, and app restarts.
+ 
+If notification permission is denied, explain that reminders require permission.
+ 
+Do not claim an alarm has been scheduled unless the Android system confirms it.
+ 
+## 5.6 Monthly Progress Dashboard
+ 
+Display:
+ 
+- Total Days in Month
+- Completed Days
+- Pending Days
+- Missed Days
+- Completed Tasks
+- Monthly Savings Target
+- Actual Savings
+- Monthly Progress Percentage
+
+ 
+Use charts and calendar indicators.
+ 
+## 5.7 Monthly Reports
+ 
+At the end of the month, automatically generate:
+ 
+- Monthly Activity Report
+- Daily Completion Report
+- Savings Report
+- Goal Completion Report
+- Missed Task Report
+- Monthly Progress Chart
+
+ 
+Allow PDF export.
+ 
+## 5.8 Monthly Goal Management
+ 
+Allow users to add goals such as:
+ 
+- Monthly Savings Goal
+- Personal Development Goal
+- Learning Goal
+- Daily Routine Goal
+- Other Custom Goals
+
+ 
+Each goal must have a start date, deadline, target, progress, and completion status.
+ 
+***
+ 
+# PART 6 – GYM WORKOUT MANAGEMENT SYSTEM
+ 
+REFERENCE: gym ሂደት.pdf
+ 
+Upgrade the existing Gym system without removing any existing functionality.
+ 
+## 6.1 Weekly Schedule
+ 
+Use the PDF's initial weekly structure:
+ 
+- Monday
+- Tuesday
+- Thursday
+- Friday
+
+ 
+Allow additional days to be added.
+ 
+Initial reference times:
+ 
+- Monday: 12:00 AM – 1:30 AM
+- Tuesday: 11:00 PM – 12:30 AM
+- Thursday: 12:00 AM – 1:30 AM
+- Friday: 11:00 PM – 12:30 AM
+
+ 
+Make all times editable.
+ 
+## 6.2 Exact Round Structure
+ 
+Every workout day must have exactly three rounds.
+ 
+ROUND 1:
+ 
+- Exercise 1 – Workout 1
+- Exercise 2 – Workout 1
+- Exercise 3 – Workout 1
+
+ 
+ROUND 2:
+ 
+- Exercise 1 – Workout 2
+- Exercise 2 – Workout 2
+- Exercise 3 – Workout 2
+
+ 
+ROUND 3:
+ 
+- Exercise 1 – Workout 3
+- Exercise 2 – Workout 3
+- Exercise 3 – Workout 3
+
+ 
+After Round 3, the daily workout must be completed.
+ 
+Never create Round 4.
+ 
+## 6.3 Exercise Management
+ 
+Allow the user to:
+ 
+- Add Exercise Name
+- Edit Exercise Name
+- Delete Exercise
+- Add Exercise Category
+- Set Repetitions
+- Set Duration
+- Set Rest Time
+- Add Notes
+- Change Exercise Order
+
+ 
+Exercise names must be user-defined.
+ 
+## 6.4 Workout Execution
+ 
+Implement:
+ 
+Start Workout → Round 1 → Round 2 → Round 3 → Workout Completed.
+ 
+Display the current exercise, timer, rest time, and completion progress.
+ 
+Provide Start, Pause, Resume, Reset, Skip, and Next Exercise controls.
+ 
+## 6.5 Workout Completion
+ 
+After Round 3:
+ 
+- Mark the workout completed.
+- Save the completion date.
+- Save completed exercises.
+- Save total duration.
+- Update weekly progress.
+- Display the workout report.
+
+ 
+Prevent accidental fourth-round execution.
+ 
+***
+ 
+# PART 7 – GLOBAL DESIGN SYSTEM
+ 
+Maintain the existing application's identity.
+ 
+Use:
+ 
+- Professional Android interface.
+- Clean navigation.
+- Consistent icons.
+- Responsive layouts.
+- Readable Amharic and English typography.
+- Smooth transitions.
+- Functional cards.
+- Proper spacing.
+- Dark and light mode support if available.
+
+ 
+Each Yibe section should have its own recognizable icon and interface.
+ 
+Suggested icons:
+ 
+- ቁጠባ: Wallet
+- ኮከብ: Star
+- ምግብ አሰራር: Cooking Pot
+- ወርሃዊ መከታተያ: Calendar Check
+- Gym: Dumbbell
+
+ 
+***
+ 
+# PART 8 – DATABASE ARCHITECTURE
+ 
+Extend the existing database.
+ 
+Create or extend the following entities:
+ 
+1. UserProfile
+2. SavingsRecords
+3. MonthlyFinancialSummary
+4. AnnualFinancialSummary
+5. ZodiacProfile
+6. HoroscopeContent
+7. RecipeCategories
+8. Recipes
+9. RecipeIngredients
+10. RecipeSteps
+11. RecipeTimers
+12. RecipeVideos
+13. FavoriteRecipes
+14. CookingHistory
+15. MonthlyCalendar
+16. DailyTasks
+17. DailySavings
+18. MonthlyGoals
+19. DailyConfirmation
+20. ReminderSettings
+21. NotificationHistory
+22. WorkoutSchedule
+23. WorkoutDay
+24. Workout
+25. Exercise
+26. WorkoutRound
+27. WorkoutHistory
+
+ 
+Use unique IDs and proper database relationships.
+ 
+Prevent duplicate financial transactions and duplicate daily confirmations.
+ 
+Keep data separate between sections while allowing controlled integration where needed.
+ 
+***
+ 
+# PART 9 – BACKUP AND DATA PERSISTENCE
+ 
+All data must:
+ 
+- Save automatically where appropriate.
+- Support manual save.
+- Persist after app restart.
+- Support editing and deletion.
+- Support backup and restore.
+- Preserve existing user data.
+- Avoid accidental duplicate entries.
+
+ 
+Provide clear error messages when saving fails.
+ 
+***
+ 
+# PART 10 – COMPLETE TESTING
+ 
+Before final delivery, test all sections.
+ 
+### SAVINGS TEST
+ 
+- Add income.
+- Add expenses.
+- Add savings.
+- Check monthly calculations.
+- Check annual calculations.
+- Verify balance.
+
+ 
+### ASTROLOGY TEST
+ 
+- Enter date of birth.
+- Verify zodiac sign.
+- Open daily horoscope.
+- Open monthly horoscope.
+- Open yearly horoscope.
+
+ 
+### COOKING TEST
+ 
+- Open recipe categories.
+- Search for ምስር ወጥ.
+- Open recipe details.
+- Check ingredient quantities.
+- Start cooking mode.
+- Start step timer.
+- Pause and resume.
+- Finish a step.
+- Move to the next step.
+- Complete the recipe.
+- Open the YouTube tutorial.
+- Save a favorite recipe.
+
+ 
+### MONTHLY TRACKER TEST
+ 
+- Open the monthly calendar.
+- Select a date.
+- Add daily tasks.
+- Enter daily savings.
+- Confirm the day.
+- Set an alarm.
+- Verify notification permission.
+- Verify reminder delivery.
+- Check monthly progress.
+- Generate a monthly report.
+
+ 
+### GYM TEST
+ 
+- Add exercise names.
+- Start Round 1.
+- Complete all three exercises.
+- Start Round 2.
+- Complete all three exercises.
+- Start Round 3.
+- Complete all three exercises.
+- Verify Workout Completed.
+- Verify that Round 4 cannot be created automatically.
+
+ 
+### FINAL INTEGRATION TEST
+ 
+- Verify all navigation.
+- Verify database persistence.
+- Verify Android compatibility.
+- Verify notification scheduling.
+- Verify timer accuracy.
+- Verify all existing features.
+- Fix all build errors.
+- Fix runtime errors.
+- Verify no existing data was lost.
+
+ 
+***
+ 
+# PART 11 – FINAL DELIVERY
+ 
+Perform the upgrade directly in the existing project.
+ 
+Do not stop after generating UI screens.
+ 
+Complete:
+ 
+1. Project inspection.
+2. Existing functionality analysis.
+3. Database migration.
+4. New section development.
+5. Cooking recipe integration.
+6. Monthly tracker implementation.
+7. Gym system upgrade.
+8. Navigation integration.
+9. Notification implementation.
+10. Complete testing.
+11. Android build verification.
+12. Final project preparation.
+
+ 
+If a dependency is missing, identify it and implement the appropriate solution.
+ 
+Do not report a feature as completed unless it has actually been implemented and tested.
+ 
+## FINAL RESULT
+ 
+Deliver one complete, integrated Yibe application containing:
+ 
+- Existing application functionality.
+- ቁጠባ – Savings Management.
+- ኮከብ – Astrology.
+- ምግብ አሰራር – Ethiopian Cooking &amp; Recipe Management.
+- ወርሃዊ መከታተያ – Monthly Calendar, Daily Tasks, Savings and Alarms.
+- GYM – Advanced Three-Round Workout Management.
+
+ 
+The final application must be fully functional, data-driven, editable, persistent, and compatible with Android.
+ 
+PRESERVE THE EXISTING APPLICATION. EXPAND IT PROFESSIONALLY. DO NOT REMOVE ANY ORIGINAL FUNCTIONALITY.
